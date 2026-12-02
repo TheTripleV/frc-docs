@@ -75,5 +75,10 @@ execFileSync(process.execPath, [path.join(work, "scripts/postbuild.mjs")], { cwd
 
 const out = path.resolve(outArg ?? path.join(root, `dist-${lang}`));
 fs.rmSync(out, { recursive: true, force: true });
-fs.renameSync(path.join(work, "dist"), out);
+fs.mkdirSync(path.dirname(out), { recursive: true });
+try {
+  fs.renameSync(path.join(work, "dist"), out);
+} catch {
+  fs.cpSync(path.join(work, "dist"), out, { recursive: true }); // across file systems
+}
 console.log(`[i18n] ${lang} site written to ${path.relative(process.cwd(), out) || "."}`);

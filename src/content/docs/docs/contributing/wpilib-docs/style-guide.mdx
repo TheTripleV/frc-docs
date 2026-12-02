@@ -2,18 +2,24 @@
 title: "Style Guide"
 ---
 
-This document contains the various MD and RST/Sphinx specific guidelines for the wpilib-docs project. For guidelines related to the various WPILib code projects, see [the WPILib GitHub](https://github.com/wpilibsuite/styleguide)
+This document contains the various MDX specific guidelines for the wpilib-docs project. For guidelines related to the various WPILib code projects, see [the WPILib GitHub](https://github.com/wpilibsuite/styleguide)
+
+wpilib-docs pages are written in [MDX](https://mdxjs.com/docs/what-is-mdx/): standard Markdown (with [GitHub Flavored Markdown](https://github.github.com/gfm/) tables and footnotes) plus components such as `<Tabs>` or `<RemoteCode>`. Components are available in every page without importing them.
+
+:::caution
+In MDX, `<`, `{` and `}` start components and JavaScript expressions. To write them as text, escape them with a backslash (`\<`, `\{`, `\}`) or put them in code (`` `List<Integer>` ``). `$` starts math, so write `\$` for a dollar sign.
+:::
 
 ## Filenames
 
 Use only lowercase alphanumeric characters and `-` (minus) symbol.
 
-For documents that will have an identical software/hardware name, append "Hardware" or "Software" to the end of the document name. IE, `encoders-hardware.rst`
+For documents that will have an identical software/hardware name, append "Hardware" or "Software" to the end of the document name. IE, `encoders-hardware.mdx`
 
-Suffix filenames with the `.rst` extension.
+Suffix filenames with the `.mdx` extension.
 
 :::note
-If you are having issues editing files with the `.rst` extension, the recommended text editor is VS Code with the [reStructuredText extension](https://marketplace.visualstudio.com/items?itemName=lextudio.restructuredtext).
+If you are having issues editing files with the `.mdx` extension, the recommended text editor is VS Code with the [MDX extension](https://marketplace.visualstudio.com/items?itemName=unifiedjs.vscode-mdx).
 :::
 
 ## Text
@@ -32,27 +38,33 @@ Use the following case for these terms:
 - Linux (not linux)
 - Java (not java)
 
-Use the ASCII character set for English text. For special characters (e.g. Greek symbols) use the [standard character entity sets](https://docutils.sourceforge.io/docs/ref/rst/definitions.html#character-entity-sets).
+Use the UTF-8 character set; special characters (e.g. Greek symbols) can be typed directly.
 
-Use `.. math::` for standalone equations and `:math:` for inline equations.  A useful LaTeX equation cheat sheet can be found [here](https://www.reed.edu/academic_support/pdfs/qskills/latexcheatsheet.pdf).
+Use `$$` blocks for standalone equations and `$...$` for inline equations, written in LaTeX. A useful LaTeX equation cheat sheet can be found [here](https://www.reed.edu/academic_support/pdfs/qskills/latexcheatsheet.pdf).
 
-Use literals for filenames, function, and variable names.
+```md
+The output is $u = K_p e$.
 
-Use of the registered trademarks *FIRST*®, FRC® and FTC® should follow the Policy from [this page](https://www.firstinspires.org/about/brand). Specifically, where possible (i.e. not nested inside other markup or in a document title), the first use of the trademarks should have the ® symbol and all instances of *FIRST* should be italicized. The ® symbol can be added by using `.. include:: <isonum.txt>` at the top of the document and then using `*FIRST*\ |reg|` or `FRC\ |reg|`.
+$$
+u(t) = K_p e(t) + K_i \int_0^t e(\tau) \,d\tau + K_d \frac{de(t)}{dt}
+$$
+```
 
-Commonly used terms should be added to the [FRC Glossary](../../software/frc-glossary.mdx).  You can reference items in the glossary by using `` :term:`deprecated` ``.
+Use literals (`` `code` ``) for filenames, function, and variable names. Use `<Gui>File</Gui>` for labels of user interface elements and `<kbd>Ctrl</kbd>` for keys.
+
+Use of the registered trademarks *FIRST*®, FRC® and FTC® should follow the Policy from [this page](https://www.firstinspires.org/about/brand). Specifically, where possible (i.e. not nested inside other markup or in a document title), the first use of the trademarks should have the ® symbol and all instances of *FIRST* should be italicized, e.g. `*FIRST*®` or `FRC®`.
+
+Commonly used terms should be added to the [FRC Glossary](../../software/frc-glossary.mdx). You can reference items in the glossary with a `term:` link: `[deprecated](term:deprecated)`. Readers see the definition when hovering the link.
 
 ## Whitespace
 
 ### Indentation
 
-Indentation should *always* match the previous level of indentation *unless* you are creating a new content block.
-
-Indentation of content directives as new line `.. toctree::`  should be *3* spaces.
+Indentation should *always* match the previous level of indentation *unless* you are creating a new content block. Content inside components (`<Tabs>`, `<TabItem>`, ...) does not need to be indented, but must be separated from the component tags by blank lines.
 
 ### Blank Lines
 
-There should be `1` blank line separating basic text blocks and section titles. There *should* be `1` blank line separating text blocks *and* content directives.
+There should be `1` blank line separating basic text blocks and section titles. There *should* be `1` blank line separating text blocks *and* components.
 
 ### Interior Whitespace
 
@@ -60,9 +72,9 @@ Use one space between sentences.
 
 ## Headings
 
-Headings should be in the following structure.
+The document title is the `title` in the frontmatter at the top of the file. Headings should be in the following structure.
 
-1. `#` for document titles. *Do not* use this more than *once* per article.
+1. `title:` in the frontmatter for document titles. *Do not* use `#` headings.
 2. `##` for document sections
 3. `###` for document sub-sections
 4. `####` for document sub-sub-sections
@@ -70,11 +82,13 @@ Headings should be in the following structure.
 
 Use title case for headings.
 
+Heading anchors are generated from the heading text (`## Decoding Type` can be linked to as `#decoding-type`). To keep an anchor when renaming a heading, add it explicitly with a comment at the end of the heading: `## New Heading Text {/* #decoding-type */}`.
+
 ## Lists
 
 Lists should have a new line in between each indent level. The highest indent should have `0` indentation, and subsequent sublists should have an indentation starting at the first character of the previous indentation.
 
-```rst
+```md
 - Block one
 - Block two
 - Block three
@@ -97,28 +111,32 @@ import antigravity
 
 1. Exception: Content where formatting must be preserved and has no language. Instead use `text`.
 
+Code blocks can have a title, highlighted lines and line numbers:
+
+````md
+```java title="Robot.java" {2-3} showLineNumbers
+public class Robot extends TimedRobot {
+  @Override
+  public void robotInit() {}
+}
+```
+````
+
 Follow the [WPILib style guide](https://github.com/wpilibsuite/styleguide/) for C++ and Java example code. For example, use two spaces for indentation in C++ and Java.
 
 ## RLI (Remote Literal Include)
 
-When possible, instead of using code blocks, an RLI should be used.  This pulls code lines directly from GitHub, most commonly using the example programs.  This automatically keeps the code up to date with any changes that are made.  The format of an RLI is:
+When possible, instead of using code blocks, an RLI should be used. This pulls code lines directly from GitHub when the site is built, most commonly using the example programs. This automatically keeps the code up to date with any changes that are made. The format of an RLI is:
 
-```rst
-.. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/gettingstarted/Robot.java
-   :language: java
-   :lines: 18-24
-   :lineno-match:
+```mdx
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/gettingstarted/Robot.java" lang="java" lines="18-24" linenoMatch />
 
-.. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/GettingStarted/cpp/Robot.cpp
-   :language: c++
-   :lines: 44-54
-   :lineno-match:
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/GettingStarted/cpp/Robot.cpp" lang="c++" lines="44-54" linenoMatch />
 
-.. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/GettingStarted/robot.py
-   :language: python
-   :lines: 14-30
-   :lineno-match:
+<RemoteCode src="https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/GettingStarted/robot.py" lang="python" lines="14-30" linenoMatch />
 ```
+
+`<RemoteCode>` accepts the options of the old `remoteliteralinclude` directive: `lines`, `linenoMatch`, `linenos`, `linenoStart`, `emphasizeLines`, `title`, `dedent`, `startAfter`, `endBefore`, `startAt`, `endAt`, `prepend` and `append`.
 
 Make sure to link to the raw version of the file on GitHub. There is a handy `Raw` button in the top right corner of the page.
 
@@ -126,113 +144,125 @@ Make sure to link to the raw version of the file on GitHub. There is a handy `Ra
 RLIs should use a tag instead of main to ensure the documentation isn't broken the next time there is a change to the RLIed code. If a tag hasn't been created, use the full (40 character) commit hash.
 :::
 
+Commenting `\inspector check all` on a pull request reports RLIs that point to an older release, and `\inspector fix all` updates the ones whose code did not change (see `scripts/rli-inspector.mjs`).
+
 ## Tabs
 
-To create code tabs in an article, you can use the `.. tab-set-code::` directive.  You can use md style \`\`\` codeblocks and `rli` directives inside. The format is:
+To create code tabs in an article, you can use the `<CodeTabs>` component. You can use Markdown code blocks and `<RemoteCode>` inside; each one becomes a tab named after its language. The format is:
 
-````rst
-.. tab-set-code::
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/gettingstarted/Robot.java
-      :language: java
-      :lines: 18-24
-      :lineno-match:
+````mdx
+<CodeTabs>
 
-   ```c++
-   // Start the timer.
-   m_timer.Start();
-   // Send Field2d to SmartDashboard.
-   wpi::SmartDashboard::PutData(&m_field);
-   // Reset the drivetrain's odometry to the starting pose of the trajectory.
-   m_drive.ResetOdometry(m_trajectory.InitialPose());
-   // Send our generated trajectory to Field2d.
-   m_field.GetObject("traj")->SetTrajectory(m_trajectory);
-   ```
-````
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/gettingstarted/Robot.java" lang="java" lines="18-24" linenoMatch />
 
-If you need to use more than one tab per language, multiple RLIs per language, or text tabs, you can use the `.. tab-set::` and `.. tab-item::` directive.  The format is:
-
-```rst
-.. tab-set::
-   .. tab-item:: Title
-      :sync: sync-id
-         Content
+```cpp
+// Start the timer.
+m_timer.Start();
+// Send Field2d to SmartDashboard.
+wpi::SmartDashboard::PutData(&m_field);
+// Reset the drivetrain's odometry to the starting pose of the trajectory.
+m_drive.ResetOdometry(m_trajectory.InitialPose());
+// Send our generated trajectory to Field2d.
+m_field.GetObject("traj")->SetTrajectory(m_trajectory);
 ```
 
-This example uses the sync argument to allow all of the tabs with the same key to be synced together.  This means that when you click on a tab, all of the tabs with the same key will open.
+</CodeTabs>
+````
 
-If you have a mix of `tab-set` and `tab-set-code` directives on a page, you can sync them by setting the sync id on the `tab-item` directives to `tabcode-LANGUAGE`. For example, a java tab would have a sync id of `tabcode-java`.
+If you need to use more than one tab per language, multiple RLIs per language, or text tabs, you can use the `<Tabs>` and `<TabItem>` components. The format is:
+
+```mdx
+<Tabs>
+
+<TabItem label="Title" sync="sync-id">
+
+Content
+
+</TabItem>
+
+</Tabs>
+```
+
+This example uses the `sync` property to allow all of the tabs with the same key to be synced together. This means that when you click on a tab, all of the tabs with the same key will open (on every page: the choice is remembered).
+
+If you have a mix of `<Tabs>` and `<CodeTabs>` on a page, you can sync them by setting the sync id on the `<TabItem>` components to `tabcode-LANGUAGE`. For example, a java tab would have a sync id of `tabcode-java`.
 
 ## Admonitions
 
-Admonitions (list [here](https://docutils.sourceforge.io/docs/ref/rst/directives.html#admonitions)) should have their text on the same line as the admonition itself. There are exceptions to this rule, however, when having multiple sections of content inside of an admonition. Generally having multiple sections of content inside of an admonition is not recommended.
+Admonitions are written with `:::` blocks. The available types are `note`, `tip`, `hint`, `important`, `warning`, `caution`, `attention`, `danger`, `error`, `seealso` and `todo`.
 
-Use
-
-```rst
-.. warning:: This is a warning!
+```md
+:::warning
+This is a warning!
+:::
 ```
 
-NOT
-
-```rst
-.. warning::
-   This is a warning!
-```
+A custom title can be given in brackets: `:::note[Custom Title]`. To nest admonitions, use more colons on the outer one (`::::note` ... `::::`).
 
 ## Links
 
 ### Internal Links
 
-Internal Links will be auto-generated based on the ReStructuredText filename and section title.
+Link to other pages with standard Markdown links to their `.mdx` file, relative to the current file (or absolute from `src/content/docs` with a leading `/`). Editors can follow these links, and the build fails in CI if the page or the anchor does not exist.
 
-For example, here are several ways to link to sections and documents.
+Use this format to reference a document section: `[Quadrature Encoders](../../hardware/sensors/encoders-hardware.mdx#quadrature-encoders)` renders to [Quadrature Encoders](../../hardware/sensors/encoders-hardware.mdx#quadrature-encoders).
 
-Use this format to reference a document section. You must use the absolute path of the document. `` :ref:`docs/hardware/sensors/encoders-hardware:Quadrature Encoders` `` renders to [Quadrature Encoders](../../hardware/sensors/encoders-hardware.mdx#quadrature-encoders).
+Use this format to reference a section of the same document: `[Images](#images)` renders to [Images](#images).
 
-Use this format to reference a section of the same document. Note the single underscore. `` `Images`_ `` renders to [Images](#images).
-
-Use this format to reference the top-level of a document. You can use relative paths `` :doc:`build-instructions` `` renders to [Build Instructions](./build-instructions.mdx) Or to use absolute paths, put a forward slash at the beginning of the path `` :doc:`/docs/hardware/sensors/encoders-hardware` `` renders to [Encoders - Hardware](../../hardware/sensors/encoders-hardware.mdx). Note that the text rendered is the main section title of the target page regardless of the target filename.
-
-When using `:ref:` or `:doc:` you may customize the displayed text by surrounding the actual link with angle brackets `<>` and adding the custom text between the first backtick `` ` `` and the first angle bracket `<`. For example `` :ref:`custom text <docs/hardware/sensors/encoders-hardware:Quadrature Encoders>` `` renders to [custom text](../../hardware/sensors/encoders-hardware.mdx#quadrature-encoders).
+Use this format to reference the top-level of a document: `[Build Instructions](./build-instructions.mdx)` renders to [Build Instructions](./build-instructions.mdx). With an absolute path, `[Encoders - Hardware](/docs/hardware/sensors/encoders-hardware.mdx)` renders to [Encoders - Hardware](/docs/hardware/sensors/encoders-hardware.mdx).
 
 ### External Links
 
-It is preferred to format external links as md style hyperlinks.
+Format external links as Markdown links.
 
 ```md
 Hi there, [this is a link](https://example.com) and it's pretty cool!
 ```
 
-However, in some cases where the same link must be referenced multiple times, the syntax below is accepted.
+In cases where the same link must be referenced multiple times, Markdown reference links can be used.
 
-```rst
-Hi there, `this is a link`_ and it's pretty cool!
-..  _this is a link: https://example.com
+```md
+Hi there, [this is a link][example] and it's pretty cool!
+
+[example]: https://example.com
 ```
 
 ### Python API Links
 
-Links to the RobotPY API documentation should use the following sphinx [python syntax](https://www.sphinx-doc.org/en/master/usage/domains/python.html) (example linking to the DriverStation API docs).
+Links to the RobotPy API documentation should use a `py:` link with the object type and full name, which is looked up in the RobotPy documentation inventory (like Sphinx's intersphinx) for the RobotPy version configured in `src/lib/site.mjs` (example linking to the DriverStation API docs).
 
-```rst
-:py:class:`Python <robotpy:wpilib.DriverStation>`
+```md
+[Python](py:class:wpilib.DriverStation)
 ```
 
 This expands to be equivalent to:
 
-```rst
+```md
 [Python](https://robotpy.readthedocs.io/projects/robotpy/en/stable/wpilib/DriverStation.html#wpilib.DriverStation)
 ```
 
+Labels of the RobotPy documentation can be linked with `std:label:`, e.g. `[Python](std:label:ntcore_api)`.
+
 ## Images
 
-Images should be created with `1` new line separating content and directive.
+Images should be created with `1` new line separating content and the image.
 
-All images (including vectors) should be less than `500` kilobytes in size. Please make use of a smaller resolution and more efficient compression algorithms.
+All images (including vectors) should be less than `500` kilobytes in size. Please make use of a smaller resolution and more efficient compression algorithms. Images are converted to optimized formats when the site is built.
 
-```rst
-.. image:: images/my-article/my-image.png
-   :alt: Always add alt text here describing the image.
+```md
+![Always add alt text here describing the image.](./images/my-article/my-image.png)
+```
+
+To change the size or alignment of an image, use the `<Img>` component, and `<Figure>` for an image with a caption:
+
+```mdx
+<Img src="./images/my-article/my-image.png" alt="Always add alt text here describing the image." width={500} align="center" />
+
+<Figure src="./images/my-article/my-image.png" alt="Alt text">
+
+The caption, which can contain **Markdown**.
+
+</Figure>
 ```
 
 ### Image Files
@@ -244,27 +274,23 @@ They should follow the naming scheme of `short-description.png`, where the name 
 They should be of the `.png` or `.jpg` image extension. `.gif` is unacceptable due to storage and accessibility concerns.
 
 :::note
-Accessibility is important! Images should be marked with a `:alt:` directive.
+Accessibility is important! Images should always have alt text.
 
-```rst
-.. image:: images/my-document/my-image.png
-   :alt: An example image
+```md
+![An example image](./images/my-document/my-image.png)
 ```
 :::
 
 ### Vector Images
 
-SVG files are supported through the `svg2pdfconverter` Sphinx extension.
-
-Simply use them as you would with any other image.
+SVG files are supported. Simply use them as you would with any other image.
 
 :::note
 Ensure that any embedded images in the vector do not bloat the vector to exceed the 500KB limit.
 :::
 
-```rst
-.. image:: images/my-document/my-image.svg
-   :alt: Always add alt text here describing the image.
+```md
+![Always add alt text here describing the image.](./images/my-document/my-image.svg)
 ```
 
 ### Draw.io Diagrams
@@ -273,9 +299,8 @@ Draw.io (also known as [diagrams.net](https://app.diagrams.net/)) diagrams are s
 
 Simply use them like you would any other vector image, or any other image.
 
-```rst
-.. image:: diagrams/my-document/diagram-1.drawio.svg
-   :alt: Always add alt text here describing the image.
+```md
+![Always add alt text here describing the image.](./diagrams/my-document/diagram-1.drawio.svg)
 ```
 
 #### Draw.io Files
@@ -293,7 +318,7 @@ Make sure you don't modify any file that is in a `diagrams` folder, or ends in `
 File extensions should use code formatting. For example, use:
 
 ```text
-``.png``
+`.png`
 ```
 
 instead of:
@@ -301,36 +326,57 @@ instead of:
 ```text
 .png
 ".png"
-"``.png``"
+"`.png`"
 ```
 
 ## Table of Contents (TOC)
 
-Each category should contain an `index.rst`. This index file should contain a `maxdepth` of `1`. Sub-categories are acceptable, with a `maxdepth` of 1.
+The navigation is built from the `toctree` lists in the frontmatter of the pages, starting at `src/content/docs/index.mdx`. Each category should contain an `index.mdx` with a toctree listing its pages (relative paths without extension). This index file should contain a `maxdepth` of `1`. Sub-categories are acceptable, with a `maxdepth` of 1.
 
-The category `index.rst` file can then be added to the root index file located at `source/index.rst`.
+```mdx
+---
+title: "Sensors"
+toctree:
+  - maxdepth: 1
+    entries:
+      - sensor-overview-software
+      - accelerometers-software
+---
+
+<TocTree />
+```
+
+`<TocTree />` displays the list in the page; add `hidden: true` to only use it for the navigation. The category `index.mdx` file can then be added to the toctree of the root index file located at `src/content/docs/index.mdx`. A page that is intentionally not in any toctree must set `orphan: true` in its frontmatter.
 
 ## Examples
 
-````rst
-# Title
+````mdx
+---
+title: "Title"
+---
+
 This is an example article
+
 ```java
 System.out.println("Hello World");
 ```
+
 ## Section
+
 This is a section!
 ````
 
 ## Youtube Videos
 
-Youtube videos should be embedded using the `.. youtube::` directive. The format is:
+Youtube videos should be embedded using the `<YouTube>` component. The format is:
 
-```rst
-.. youtube:: <video_id>
-   :privacy_mode:
-   :width: 100%
+```mdx
+<YouTube id="<video_id>" privacyMode width="100%" />
 ```
+
+## Using JavaScript Packages
+
+Interactive content (such as the [controls tuning simulations](../../software/advanced-controls/introduction/tuning-flywheel.mdx)) is written as Astro components in `src/components/`. Components can use any package from npm and are automatically available in every page. Keep in mind that the site must keep working offline: do not load scripts or data from other websites at runtime.
 
 ## Important Note!
 

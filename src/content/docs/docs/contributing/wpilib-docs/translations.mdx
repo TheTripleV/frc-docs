@@ -13,27 +13,33 @@ Here are some steps to follow for translating wpilib-docs.
 3. You may be contacted and asked questions involving contributing languages before being granted access to the wpilib-docs translation project.
 4. Translate your language!
 
+## Markup
+
+Each string to translate is a paragraph, heading, list item, table cell or image description of a page, written in Markdown. Markup must be preserved: `**bold**`, `*italic*`, `` `code` ``, `$math$`, and components such as `<Gui>File</Gui>` or `<kbd>Ctrl</kbd>` (only translate the text between the tags). A translation that is not valid is ignored and the English text is shown instead.
+
 ## Links
 
-Links must be preserved in their original syntax. To translate a link, you can replace the TRANSLATE ME text (this will be replaced with the English title) with the appropriate translation.
+Links must be preserved in their original syntax. To translate a link, translate the text between the square brackets and keep the target between the parentheses unchanged.
 
 An example of the original text may be
 
 ```text
-For complete wiring instructions/diagrams, please see the :doc:`Wiring the FRC Control System Document <Wiring the FRC Control System document>`.
+For complete wiring instructions/diagrams, please see the [Wiring the FRC Control System Document](../step-1/intro-to-frc-robot-wiring.mdx).
 ```
 
 where the `Wiring the FRC Control System Document` then gets translated.
 
 ```text
-For complete wiring instructions/diagrams, please see the :doc:`TRANSLATED TEXT <Wiring the FRC Control System document>`.
+For complete wiring instructions/diagrams, please see the [TRANSLATED TEXT](../step-1/intro-to-frc-robot-wiring.mdx).
 ```
 
 Another example is below
 
 ```text
-For complete wiring instructions/diagrams, please see the :ref:`TRANSLATED TEXT <docs/zero-to-robot/step-1/how-to-wire-a-simple-robot:How to Wire an FRC Robot>`
+For complete wiring instructions/diagrams, please see [TRANSLATED TEXT](../step-1/how-to-wire-a-simple-robot.mdx#how-to-wire-an-frc-robot)
 ```
+
+Glossary links (`[text](term:robot)`) and Python API links (`[Python](py:class:wpilib.DriverStation)`) work the same way.
 
 ## Publishing Translations
 

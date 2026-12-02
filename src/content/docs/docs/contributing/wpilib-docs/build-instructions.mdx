@@ -2,131 +2,96 @@
 title: "Build Instructions"
 ---
 
-This document contains information on how to build the HTML, PDF, and EPUB versions of the wpilib-docs site. wpilib-docs uses Sphinx as the documentation generator. This document also assumes you have basic knowledge of [Git](https://git-scm.com/) and console commands.
+This document contains information on how to build the HTML, offline (zip) and PDF versions of the wpilib-docs site. wpilib-docs is written in [MDX](https://mdxjs.com/) (Markdown with components) and built with [Astro](https://astro.build/) and [Starlight](https://starlight.astro.build/). This document also assumes you have basic knowledge of [Git](https://git-scm.com/) and console commands.
 
 ## Prerequisites
 
 Ensure that [Git](https://git-scm.com/) is installed and that the wpilib-docs repository is cloned by using `git clone https://github.com/wpilibsuite/wpilib-docs.git`.
 
-You will need to install [uv](https://docs.astral.sh/uv/), a Python package and project manager. Follow the [installation instructions](https://docs.astral.sh/uv/getting-started/installation/) for your operating system.
+You will need [Node.js](https://nodejs.org/) 22 or newer, which includes `npm`. No other tools are needed on Windows, macOS or Linux.
+
+Install the dependencies once (and again whenever `package-lock.json` changes) by running `npm ci` in the wpilib-docs directory.
 
 ### Text Editors / IDE
 
-For development, we recommend that you use VS Code along with the [reStructuredText extension](https://marketplace.visualstudio.com/items?itemName=lextudio.restructuredtext). However, any text editor will work.
-
-By default, the reStructuredText extension enables linting with all doc8 features enabled. As wpilib-docs does not follow the line length lint, add the following to your VS Code `settings.json` to disable line length linting.
-
-```json
-"restructuredtext.linter.doc8.extraArgs": [
-   "--ignore D001"
-]
-```
-
-### Windows
-
-:::note
-MikTeX and `rsvg-convert` are not required for building HTML, they are only required for Windows PDF builds.
-:::
-
-- [Python 3.12-3.14](https://www.python.org/downloads/)
-- [Perl](https://strawberryperl.com/)
-- [MiKTeX](https://miktex.org/download) (Only needed for PDF builds)
-- [rsvg-convert](https://community.chocolatey.org/packages/rsvg-convert) (Only needed for PDF builds)
-
-Ensure that Python is in your Path by selecting the **Add Python to PATH** toggle when installing Python.
-
-![Showing where to click the box to add Python to PATH.](./images/python-path.png)
-
-Install the missing MiKTeX packages by navigating to the wpilib-docs directory, then running the following command from Powershell: `miktex --verbose packages require --package-id-file miktex-packages.txt`
-
-### Linux (Ubuntu)
-
-```console
-$ sudo apt update
-$ sudo apt install python3
-$ sudo apt install -y texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra latexmk texlive-lang-greek texlive-luatex texlive-xetex texlive-fonts-extra dvipng librsvg2-bin
-```
+For development, we recommend that you use VS Code along with the [MDX extension](https://marketplace.visualstudio.com/items?itemName=unifiedjs.vscode-mdx) and the [Astro extension](https://marketplace.visualstudio.com/items?itemName=astro-build.astro-vscode). However, any text editor will work.
 
 ## Building
 
-Open up a Powershell Window or terminal and navigate to the wpilib-docs directory that was cloned.
+Open up a PowerShell window or terminal and navigate to the wpilib-docs directory that was cloned.
 
 ```console
 PS > cd "%USERPROFILE%\Documents"
 PS C:\Users\Example\Documents> git clone https://github.com/wpilibsuite/wpilib-docs.git
-Cloning into 'wpilib-docs'...
-remote: Enumerating objects: 217, done.
-remote: Counting objects: 100% (217/217), done.
-remote: Compressing objects: 100% (196/196), done.
-remote: Total 2587 (delta 50), reused 68 (delta 21), pack-reused 2370
-Receiving objects: 100% (2587/2587), 42.68MiB | 20.32 MiB/s, done.
-Receiving deltas: 100% (1138/1138), done/
 PS C:\Users\Example\Documents> cd wpilib-docs
-PS C:\Users\Example\Documents\wpilib-docs>
+PS C:\Users\Example\Documents\wpilib-docs> npm ci
 ```
 
-### Lint Check
+### Live Preview
 
-:::note
-Lint Check will not check line endings on Windows due to a bug with line endings. See [this issue](https://bugs.launchpad.net/doc8/+bug/1756704) for more information.
-:::
-
-It's encouraged to check any changes you make with the linter. This **will** fail CI if it does not pass. To check, run `uv run .\make.bat lint`
-
-### Link Check
-
-The link checker makes sure that all links in the documentation resolve. This **will** fail CI if it does not pass. To check, run `uv run .\make.bat linkcheck`
-
-### Image Size Check
-
-Please run `uv run .\make.bat sizecheck` to verify that all images are below 500KB. This check **will** fail CI if it fails. Exclusions are allowed on a case by case basis and are added to the `IMAGE_SIZE_EXCLUSIONS` list in the configuration file.
-
-### Redirect Check
-
-Files that have been moved or renamed must have their new location (or replaced with 404) in the `redirects.txt` file in `source`.
-
-The redirect writer will automatically add renamed/moved files to the redirects file. Run `uv run .\make.bat rediraffewritediff`.
-
-:::note
-if a file is both moved and substantially changed, the redirect writer will not add it to the `redirects.txt` file, and the `redirects.txt` file will need to be manually updated.
-:::
-
-The redirect checker makes sure that there are valid redirects for all files. This **will** fail CI if it does not pass. To check, run `uv run .\make.bat rediraffecheckdiff` to verify all files are redirected. Additionally, an HTML build may need to be run to ensure that all files redirect properly.
+Run `npm run dev` and open the address it prints (usually `http://localhost:4321/en/stable/`). Pages are rebuilt and the browser is refreshed every time you save a file.
 
 ### Building HTML
 
-Type the command `uv run .\make.bat html` to generate HTML content. The content is located in the `build/html` directory at the root of the repository.
+Run `npm run build` to generate the website. The content is located in the `dist` directory at the root of the repository. The output only uses relative links, so you can open `dist/index.html` directly in a browser, without a web server; this is also how the documentation installed by the WPILib installer works offline.
+
+Set the environment variable `STRICT_LINKS=1` to turn warnings about broken internal links, unknown anchors, glossary terms or Python API references into errors, like CI does.
+
+### Building the Offline Zip
+
+After building the HTML, run `npm run htmlzip` to create `dist-zip/wpilib-docs.zip`.
 
 ### Building PDF
 
-:::warning
-Please note that PDF build on Windows may result in distorted images for SVG content. This is due to a lack of librsvg2-bin support on Windows.
-:::
+Run `npm run pdf` to generate `dist-pdf/wpilib.pdf`. The PDF is printed from the website with Chromium, which must be installed once with `npx playwright install chromium`.
 
-Type the command `uv run .\make.bat latexpdf` to generate PDF content. The PDF is located in the `build/latex` directory at the root of the repository.
+### Building a Translation
 
-### Building EPUB
+Run `npm run build:lang -- es --locale path/to/wpilib-docs-translations/locale` to build the Spanish site into `dist-es`. See [Translations](./translations.mdx) for details.
 
-Type the command `uv run .\make.bat epub` to generate EPUB content. The EPUB is located in the `build/epub` directory at the root of the repository.
+### Lint Check
 
-## Adding Python Third-Party libraries
+It's encouraged to check any changes you make with the linter. This **will** fail CI if it does not pass. To check, run `npm run lint`. It verifies that every page is valid MDX with a title, that there is no trailing whitespace, that every toctree entry exists and that every page is included in a toctree.
 
-:::important
-After modifying wpilib-docs dependencies in any way, `requirements.txt` must be regenerated by running `uv export --frozen --no-dev --no-editable -o source/requirements.txt` from the root of the repo.
-:::
+### Link Check
+
+The link checker makes sure that all external links in the documentation resolve. To check, run `npm run build` followed by `npm run linkcheck`. Internal links are always checked by the build itself.
+
+### Image Size Check
+
+Please run `npm run sizecheck` to verify that all images are below 500KB. This check **will** fail CI if it fails. Exclusions are allowed on a case by case basis and are added to the `imageSizeExclusions` list in `src/lib/site.mjs`.
+
+### Redirect Check
+
+Files that have been moved or renamed must have their new location (or replaced with 404) in the `src/redirects.txt` file. Lines can only be appended to this file.
+
+```text
+"docs/old/location/page.mdx" "docs/new/location/page.mdx"
+```
+
+The redirect checker makes sure that there are redirects for all moved or removed pages. This **will** fail CI if it does not pass. To check, run `npm run check:redirects`. The redirect pages themselves are generated when building the HTML.
+
+### Formatting Check
+
+The code of the site (components, plugins and scripts, not the documentation) is formatted with [Prettier](https://prettier.io/). Run `npm run format` to format it; CI runs `npm run format:check`.
+
+## Project Layout
+
+- `src/content/docs/`: the documentation pages (`.mdx`) and their images. The path of a page is its URL: `src/content/docs/docs/software/what-is-wpilib.mdx` becomes `docs/software/what-is-wpilib.html`.
+- `src/components/`: components that can be used in any page without importing them (see the [Style Guide](./style-guide.mdx)).
+- `src/plugins/`: Markdown plugins (links, glossary terms, admonitions, code tabs...).
+- `src/lib/site.mjs`: site settings (languages, version, Python API inventory...).
+- `src/sims/`: the controls tuning simulations.
+- `scripts/`: build, translation and checking tools.
+
+## Adding JavaScript Packages
+
+Any package from [npm](https://www.npmjs.com/) can be used by components and pages.
 
 ### Adding a Dependency
 
-Add the dependency to the `dependencies` array in `pyproject.toml`. Make sure to specify an exact version. Then, run the following command: `uv lock`.
+Run `npm install <package>` and commit both `package.json` and `package-lock.json`.
 
-### Updating a Top-Level Dependency
+### Updating Dependencies
 
-Update the dependency's version in the `dependencies` array in `pyproject.toml`. Then, run the following command: `uv lock`.
-
-### Updating All Hidden Dependencies
-
-Run the following command: `uv lock --upgrade`.
-
-### Updating a Specific Hidden Dependency
-
-Run the following command: `uv lock --upgrade-package <package>`.
+Run `npm outdated` to list outdated packages and `npm update` (or `npm install <package>@latest`) to update them.

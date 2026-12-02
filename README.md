@@ -17,4 +17,18 @@ The WPILib Mission is to enable FIRST Robotics Competition (FRC) and FIRST Tech 
 
 We're happy to have you contributing to wpilib-docs, whether it's writing articles, fixing code, new extensions, or adding translations!
 
-All the information needed to contribute to wpilib-docs is located in the [contributing](https://docs.wpilib.org/en/latest/docs/contributing/wpilib-docs/index.html) section on wpilib-docs. Additionally, please ensure that all contributions follow the WPILib [Code of Conduct](https://github.com/wpilibsuite/allwpilib/blob/main/CODE_OF_CONDUCT.md).
+All the information needed to contribute to wpilib-docs is located in the [contributing](https://docs.wpilib.org/en/latest/docs/contributing/wpilib-docs/index.html) section on wpilib-docs.
+
+## Quick Start
+
+The documentation is written in [MDX](https://mdxjs.com/) (Markdown with components) in `src/content/docs/` and built with [Astro](https://astro.build/) + [Starlight](https://starlight.astro.build/). You need [Node.js](https://nodejs.org/) 22 or newer.
+
+```sh
+npm ci            # install dependencies
+npm run dev       # live preview at http://localhost:4321/en/stable/
+npm run build     # build the site into dist/ (works online and offline from file://)
+npm run lint      # check the pages
+npm run pdf       # build the PDF (needs `npx playwright install chromium` once)
+```
+
+See the [build instructions](src/content/docs/docs/contributing/wpilib-docs/build-instructions.mdx) and the [style guide](src/content/docs/docs/contributing/wpilib-docs/style-guide.mdx), and `scripts/i18n/README.md` for translations. Additionally, please ensure that all contributions follow the WPILib [Code of Conduct](https://github.com/wpilibsuite/allwpilib/blob/main/CODE_OF_CONDUCT.md).

@@ -1,0 +1,41 @@
+# Drop-in replacement for readthedocs.yml in wpilibsuite/wpilib-docs-translations.
+# Each translation is its own Read the Docs project (frc-docs-es, ...) whose language
+# setting selects the catalogs in locale/<lang>/LC_MESSAGES.
+version: 2
+
+build:
+  os: ubuntu-24.04
+  tools:
+    nodejs: "22"
+  apt_packages:
+    - libnss3
+    - libatk1.0-0t64
+    - libatk-bridge2.0-0t64
+    - libcups2t64
+    - libxkbcommon0
+    - libxcomposite1
+    - libxdamage1
+    - libxrandr2
+    - libgbm1
+    - libpango-1.0-0
+    - libcairo2
+    - libasound2t64
+  jobs:
+    install:
+      - npm ci --prefix wpilib-docs
+    build:
+      html:
+        - node wpilib-docs/scripts/i18n/build-lang.mjs $READTHEDOCS_LANGUAGE --locale locale --out $READTHEDOCS_OUTPUT/html
+      htmlzip:
+        - node wpilib-docs/scripts/htmlzip.mjs $READTHEDOCS_OUTPUT/html $READTHEDOCS_OUTPUT/htmlzip/$READTHEDOCS_PROJECT.zip $READTHEDOCS_PROJECT
+      pdf:
+        - npx --prefix wpilib-docs playwright install chromium
+        - BUILD_PRINT=1 node wpilib-docs/scripts/i18n/build-lang.mjs $READTHEDOCS_LANGUAGE --locale locale --out _print
+        - cd wpilib-docs && PDF_DIST=../_print node scripts/pdf.mjs $READTHEDOCS_OUTPUT/pdf/$READTHEDOCS_PROJECT.pdf
+
+formats:
+  - htmlzip
+  - pdf
+
+submodules:
+  include: all
