@@ -1,0 +1,126 @@
+---
+title: "Introduction to Robot Simulation"
+---
+
+Often a team may want to test their code without having an actual robot available. WPILib provides teams with the ability to simulate various robot features using simple gradle commands.
+
+<Tabs>
+
+<TabItem label="Java/C++">
+
+Use of the Desktop Simulator requires Desktop Support to be enabled. This can be done by checking the "Enable Desktop Support Checkbox" when creating your robot project or by running "WPILib: Change Desktop Support Enabled Setting" from the Visual Studio Code command palette.
+
+![Enabling desktop support through VS Code](./images/vscode-desktop-support.png)
+
+![Manually enabling desktop support through VS Code command-palette](./images/vscode-desktop-support-manual.png)
+
+Desktop support can also be enabled by manually editing your `build.gradle` file located at the root of your robot project. Simply change `includeDesktopSupport = false` to `includeDesktopSupport = true`
+
+:::important
+It is important to note that enabling desktop/simulation support can have unintended consequences. Not all vendors will support this option, and code that uses their libraries may even crash when attempting to run simulation!
+:::
+
+If at any point in time you want to disable Desktop Support, simply re-run the "WPILib: Change Desktop Support Enabled Setting" from the command palette or change `includeDesktopSupport` to false in build.gradle.
+
+<span id="cpp-sim-additional-dependency" />
+
+:::note
+C++ robot simulation requires that a native compiler to be installed. For Windows, this would be [Visual Studio 2026](https://visualstudio.microsoft.com/vs/) (**not** VS Code), macOS requires [Xcode 15.3 or later](https://apps.apple.com/us/app/xcode/id497799835), and Linux requires GCC 14, on Ubuntu/Debian it is provided by the `g++-14` package.
+
+Ensure the <Gui>Desktop Development with C++</Gui> option is checked in the Visual Studio installer for simulation support.
+
+![Screenshot of the Visual Studio build tools option](./images/vs-build-tools.png)
+:::
+
+**Running Robot Simulation**
+
+Basic robot simulation can be run using VS Code. This can be done by using VS Code's command palette <Gui>WPILib: Simulate Robot Code</Gui> as shown below.
+
+![Running robot simulation through VS Code](./images/vscode-run-simulation.png)
+
+![Picking Sim GUI simulation extension](./images/vscode-pick-extension.png)
+
+The <Gui>Sim GUI</Gui> option will be selected by default. This will launch the [Simulation GUI](./simulation-gui.mdx). You can also launch simulation without a GUI by unchecking <Gui>Sim GUI</Gui> in which case your console output in Visual Studio Code should look like the below.
+
+```console
+********** Robot program starting **********
+Default disabledInit() method... Override me!
+Default disabledPeriodic() method... Override me!
+Default robotPeriodic() method... Override me!
+```
+
+If you would like to prevent the pop up and only use build.gradle to configure your simulation settings you can add the following in your vscode settings.json file.
+
+```json
+"wpilib.skipSelectSimulateExtension": true
+```
+
+:::warning
+You may see a run button next to the WPILib button. This button does not set up simulation appropriately and should not be used. Instead, the menu item shown above <Gui>WPILib: Simulate Robot Code</Gui> should be used.
+
+![Run button to the left of the WPIlib Button](./images/vscode-run-bad.png)
+:::
+
+:::note
+Simulation can also be run outside of VS Code using `./gradlew runa` for Java or `./gradlew simulateNative` for C++.
+:::
+
+:::note
+Some vendors support attaching hardware to your PC and using the hardware in desktop simulation (e.g. CANivore). See [vendor documentation](../../vscode-overview/wpilib-commands-vscode.mdx) for more information about the command *WPILib: Hardware Sim Robot Code*.
+:::
+
+</TabItem>
+
+<TabItem label="Python">
+
+GUI simulation support is installed by default when you install RobotPy.
+
+There is a `robotpy` subcommand that you can execute to run your code in simulation:
+
+<Tabs>
+
+<TabItem label="Windows" sync="windows">
+
+```sh
+py -3 -m robotpy sim
+```
+
+</TabItem>
+
+<TabItem label="macOS" sync="macos">
+
+```sh
+python3 -m robotpy sim
+```
+
+</TabItem>
+
+<TabItem label="Linux" sync="linux">
+
+```sh
+python3 -m robotpy sim
+```
+
+</TabItem>
+
+</Tabs>
+
+</TabItem>
+
+</Tabs>
+
+## Running Robot Dashboards
+
+Glass, Elastic, and AdvantageScope can be used with WPILib simulation when they are configured to connect to the local computer (i.e. `localhost`).
+
+### Glass
+
+Glass is automatically configured to look for a NetworkTables instance from the Systemcore, but **not from other sources**. To connect to a simulation, open <Gui>NetworkTables Settings</Gui> under the <Gui>NetworkTables</Gui> menu and in the <Gui>Team/IP</Gui> field, enter the IP address or hostname of the NetworkTables host. For a standard simulation configuration, use `localhost`.
+
+![Glass NetworkTables Preferences showing Team/IP set to localhost.](./images/glass-networktables.png)
+
+### AdvantageScope
+
+No configuration is required to connect to a NetworkTables instance running on the local computer. To connect to a simulation, click <Gui>Connect to Simulator</Gui> under the <Gui>File</Gui> menu or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>.
+
+<Img src="./images/advantagescope-sim.png" alt={"AdvantageScope file menu with the \"Connect to Simulator\" option highlighted."} height={300} />

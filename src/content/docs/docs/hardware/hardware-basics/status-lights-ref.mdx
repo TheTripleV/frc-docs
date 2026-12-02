@@ -1,0 +1,1127 @@
+---
+title: "Status Light Quick Reference"
+---
+
+Many of the components of the FRC® Control System have indicator lights that can be used to quickly diagnose problems with your robot. This guide shows each of the hardware components and describes the meaning of the indicators. Photos and information from Innovation FIRST and Cross the Road Electronics.
+
+A compact and printable [Status Light Quick Reference](https://wpilib.org/s/Status-Light-Reference.pdf) is available.
+
+## Robot Signal Light (RSL)
+
+<Img src="./images/status-lights/rsl.svg" alt="Robot Signal Light with wiring." width={400} />
+
+<table>
+<tbody>
+<tr>
+<td>
+
+Solid ON
+
+</td>
+<td>
+
+Robot On and Disabled
+
+</td>
+</tr>
+<tr>
+<td>
+
+Blinking
+
+</td>
+<td>
+
+Robot On and Enabled
+
+</td>
+</tr>
+<tr>
+<td>
+
+Off
+
+</td>
+<td>
+
+Robot Off, roboRIO not powered or RSL not wired properly
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## roboRIO
+
+<Img src="./images/status-lights/roborio-status-lights.svg" alt="roboRIO status lights highlighted." width={400} />
+
+<table>
+<tbody>
+<tr>
+<td rowSpan={3}>
+
+**Power**
+
+</td>
+<td>
+
+Green
+
+</td>
+<td colSpan={2}>
+
+Power is good
+
+</td>
+</tr>
+<tr>
+<td>
+
+Amber
+
+</td>
+<td colSpan={2}>
+
+Brownout protection tripped, outputs disabled
+
+</td>
+</tr>
+<tr>
+<td>
+
+Red
+
+</td>
+<td colSpan={2}>
+
+Power fault, check user rails for short circuit
+
+</td>
+</tr>
+<tr>
+<td rowSpan={5}>
+
+**Status**
+
+</td>
+<td colSpan={3}>
+
+On while the controller is booting, then should turn off
+
+</td>
+</tr>
+<tr>
+<td>
+
+2 blinks
+
+</td>
+<td colSpan={2}>
+
+Software error, reimage roboRIO
+
+</td>
+</tr>
+<tr>
+<td>
+
+3 blinks
+
+</td>
+<td colSpan={2}>
+
+Safe Mode, restart roboRIO, reimage if not resolved
+
+</td>
+</tr>
+<tr>
+<td>
+
+4 blinks
+
+</td>
+<td colSpan={2}>
+
+Software crashed twice without rebooting, reboot roboRIO, reimage if not resolved
+
+</td>
+</tr>
+<tr>
+<td colSpan={2}>
+
+Constant flash or stays solid on
+
+</td>
+<td>
+
+Unrecoverable error
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Radio**
+
+</td>
+<td colSpan={3}>
+
+Not currently implemented
+
+</td>
+</tr>
+<tr>
+<td rowSpan={4}>
+
+**Comm**
+
+</td>
+<td>
+
+Off
+
+</td>
+<td colSpan={2}>
+
+No Communication
+
+</td>
+</tr>
+<tr>
+<td>
+
+Red Solid
+
+</td>
+<td colSpan={2}>
+
+Communication with DS, but no user code running
+
+</td>
+</tr>
+<tr>
+<td>
+
+Red Blinking
+
+</td>
+<td colSpan={2}>
+
+E-stop triggered
+
+</td>
+</tr>
+<tr>
+<td>
+
+Green Solid
+
+</td>
+<td colSpan={2}>
+
+Good communications with DS
+
+</td>
+</tr>
+<tr>
+<td rowSpan={4}>
+
+**Mode**
+
+</td>
+<td>
+
+Off
+
+</td>
+<td colSpan={2}>
+
+Outputs disabled (robot in Disabled, brown-out, etc.)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Orange
+
+</td>
+<td colSpan={2}>
+
+Autonomous Enabled
+
+</td>
+</tr>
+<tr>
+<td>
+
+Green
+
+</td>
+<td colSpan={2}>
+
+Teleop Enabled
+
+</td>
+</tr>
+<tr>
+<td>
+
+Red
+
+</td>
+<td colSpan={2}>
+
+Test Enabled
+
+</td>
+</tr>
+<tr>
+<td>
+
+**RSL**
+
+</td>
+<td colSpan={3}>
+
+[See above](#robot-signal-light-rsl)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Vivid-Hosting VH-109 Radio
+
+<Img src="./images/status-lights/radio-lights.png" alt="The 5 lights positioned on the top side of the radio." width={600} />
+
+[VH-109 Status Lights](https://frc-radio.vivid-hosting.net/overview/led-status-indications)
+
+<table>
+<tbody>
+<tr>
+<td rowSpan={2}>
+
+Power
+
+</td>
+<td>
+
+Green
+
+</td>
+<td>
+
+On or Powering up
+
+</td>
+</tr>
+<tr>
+<td>
+
+Off
+
+</td>
+<td>
+
+No Power
+
+</td>
+</tr>
+<tr>
+<td rowSpan={5}>
+
+System Status
+
+</td>
+<td>
+
+Solid Green
+
+</td>
+<td>
+
+Able to ping the field
+
+</td>
+</tr>
+<tr>
+<td>
+
+Blinking (1Hz)
+
+</td>
+<td>
+
+Unable to ping the field
+
+</td>
+</tr>
+<tr>
+<td>
+
+Blinking (20Hz)
+
+</td>
+<td>
+
+Firmware being flashed
+
+</td>
+</tr>
+<tr>
+<td>
+
+Blinking (50Hz)
+
+</td>
+<td>
+
+Performing "first boot"
+
+</td>
+</tr>
+<tr>
+<td>
+
+Off
+
+</td>
+<td>
+
+Booting Up
+
+</td>
+</tr>
+<tr>
+<td rowSpan={2}>
+
+2.4 GHz
+
+</td>
+<td>
+
+Solid Green
+
+</td>
+<td>
+
+Wifi available
+
+</td>
+</tr>
+<tr>
+<td>
+
+Blinking (20Hz) Sys Blinking
+
+</td>
+<td>
+
+Battery detected, Wireless is disabled
+
+</td>
+</tr>
+<tr>
+<td rowSpan={2}>
+
+6 GHz
+
+</td>
+<td>
+
+Solid Blue
+
+</td>
+<td>
+
+6 GHz connection made
+
+</td>
+</tr>
+<tr>
+<td>
+
+Blinking (20Hz) Sys Blinking
+
+</td>
+<td>
+
+Battery detected, Wireless is disabled
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Power Distribution Panel
+
+<Img src="./images/status-lights/pdp-status-lights.svg" alt={"The location of the \"STAT\" and \"COMM\" lights on the PDP."} width={600} />
+
+### PDP Status/Comm LEDs
+
+| LED | Strobe | Slow |
+|---|---|---|
+| Green | No Fault - Robot Enabled | No Fault - Robot Disabled |
+| Orange | NA | Sticky Fault |
+| Red | NA | No CAN Comm |
+
+:::tip
+If a PDP LED is showing more than one color, see the PDP LED special states table below. For more information on resolving PDP faults see the PDP User Manual.
+:::
+
+:::note
+Note that the No [CAN](term:CAN) Comm fault will occur if the PDP cannot communicate with the roboRIO via CAN Bus.
+:::
+
+### PDP Special States
+
+| LED Colors | Problem |
+|---|---|
+| Red/Orange | Damaged Hardware |
+| Green/Orange | In Bootloader |
+| No LED | No Power/ Incorrect Polarity |
+
+## Power Distribution Hub
+
+<Img src="./images/status-lights/power-distribution-hub.png" alt="REV Power Distribution Hub with Status LED, and Channel LEDs Highlighted" width={400} />
+
+:::note
+These led patterns only apply to firmware version 21.1.7 and later
+:::
+
+## PDH Status LED
+
+| LED Color | Status |
+|---|---|
+| Blue Solid | Device on but no communication established |
+| Green Solid | Main Communication with roboRIO established |
+| Magenta Blinking | Keep Alive Timeout |
+| Solid Cyan | Secondary Heartbeat (Connected to REV Hardware Client) |
+| Orange/Blue Blinking | Low Battery |
+| Orange/Yellow Blinking | CAN Fault |
+| Orange/Cyan Blinking | Hardware Fault |
+| Orange/Red Blinking | Fail Safe |
+| Orange/Magenta Blinking | Device Over Current |
+
+### Channel LEDs
+
+| LED Color | Status |
+|---|---|
+| Off | Channel has voltage and is operating as expected |
+| Red Solid | Channel has NO voltage and there is an active fault. Check for tripped or missing circuit breaker / fuse |
+| Red Blinking | Sticky fault on the channel. Check for tripped circuit breaker / fuse. |
+
+## Voltage Regulator Module
+
+<Img src="./images/status-lights/vrm-status-lights.svg" alt="Highlights the position of the 12V and 5V status lights." width={400} />
+
+The status LEDs on the VRM indicate the state of the two power supplies. If the supply is functioning properly the LED should be lit bright green. If the LED is not lit or is dim, the output may be shorted or drawing too much current.
+
+## Pneumatics Control Module (PCM)
+
+<Img src="./images/status-lights/pcm-status-lights.svg" alt={"Highlights both the \"Status\" and \"Comp\" lights in the middle and the individual channel lights on the sides."} width={400} />
+
+### PCM Status LED
+
+| LED | Strobe | Slow | Long |
+|---|---|---|---|
+| Green | No Fault Robot Enabled | Sticky Fault | NA |
+| Orange | NA | Sticky Fault | NA |
+| Red | NA | No CAN Comm or Solenoid Fault (Blinks Solenoid Index) | Compressor Fault |
+
+:::tip
+If a PCM LED is showing more than one color, see the PCM LED special states table below. For more information on resolving PCM faults see the PCM User Manual.
+:::
+
+:::note
+Note that the No CAN Comm fault will occur if the device cannot communicate with any other device, if the PCM and PDP can communicate with each other, but not the roboRIO.
+:::
+
+### PCM LED Special States Table
+
+| LED | Problems |
+|---|---|
+| Red/Orange | Damaged Hardware |
+| Green/Orange | In Bootloader |
+| No LED | No Power/Incorrect Polarity |
+
+### PCM Comp LED
+
+This is the Compressor LED. This LED is green when the compressor output is active (compressor is currently on) and off when the compressor output is not active.
+
+### PCM Solenoid Channel LEDs
+
+These LEDs are lit red if the Solenoid channel is enabled and not lit if it is disabled.
+
+## Pneumatic Hub
+
+<Img src="./images/status-lights/pneumatic-hub.png" alt="REV Pneumatic Hub with Status LED, Compressor LED, and Solenoid LEDs highlighted" width={400} />
+
+:::note
+These led patterns only apply to firmware version 21.1.7 and later
+:::
+
+### Pneumatic Hub Status LED
+
+| LED Color | Status |
+|---|---|
+| Blue Solid | Device on but no communication established |
+| Green Solid | Main Communication established |
+| Magenta Blinking | Keep Alive Timeout |
+| Solid Cyan | Secondary Heartbeat (connected to REV HW Client) |
+| Orange/Blue Blinking | Hardware Fault |
+| Orange/Yellow Blinking | CAN Fault |
+| Orange/Red Blinking | Fail Safe |
+| Orange/Magenta Blinking | Device Over Current |
+| Orange/Green Blinking | Compressor Over Current |
+
+### Compressor LED
+
+| LED Color | Status |
+|---|---|
+| Green Solid | Compressor On |
+| Black Solid | Compressor Off |
+
+### Solenoid LEDs
+
+| LED Color | Status |
+|---|---|
+| Green Solid | Solenoid On |
+| Black Solid | Solenoid Off |
+
+## Talon SRX & Victor SPX Motor Controllers
+
+<Img src="./images/status-lights/talon-srx-status-lights.png" alt="Status LEDs on either side of the center of the Talon SRX." width={600} />
+
+These motor controllers use Phoenix 5. For the most up-to-date information, see the [CTRE Phoenix 5 Documentation](https://v5.docs.ctr-electronics.com/en/stable/ch13_MC.html).
+
+### Talon SRX/Victor SPX Status LEDs During Normal Operation
+
+| LEDs | Colors | Device State |
+|---|---|---|
+| Both | Blinking Green | Forward throttle is applied. Blink rate is proportional to Duty Cycle. |
+| Both | Blinking Red | Reverse throttle is applied. Blink rate is proportional to Duty Cycle. |
+| None | None | No power is being applied |
+| LEDs Alternate | Off/Orange | CAN bus detected, robot disabled |
+| LEDs Alternate | Off/Slow Red | CAN bus/PWM is not detected |
+| LEDs Alternate | Off/Fast Red | Fault Detected |
+| LEDs Alternate | Red/Orange | Damaged Hardware |
+| LEDs Strobe towards (M-) | Off/Red | Forward Limit Switch or Forward Soft Limit |
+| LEDs Strobe towards (M+) | Off/Red | Reverse Limit Switch or Reverse Soft Limit |
+| LED1 Only (closest to M+/V+) | Green/Orange | In Boot-loader |
+
+### Talon SRX/Victor SPX Status LEDs During Calibration
+
+| Status LEDs Blink Code | Device State |
+|---|---|
+| Flashing Red/Green | Calibration Mode |
+| Blinking Green | Successful Calibration |
+| Blinking Red | Failed Calibration |
+
+### Talon SRX/Victor SPX B/C CAL Blink Codes
+
+| B/C CAL Button Color | Device State |
+|---|---|
+| Solid Red | Brake Mode |
+| Off | Coast Mode |
+
+## Talon FX Motor Controller
+
+The Talon FX uses Phoenix 6. For the most up-to-date information, see the [CTRE Phoenix 6 Documentation](https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfx/index.html#status-light-reference).
+
+### Talon FX Status LEDs
+
+| LED State | Meaning |
+|---|---|
+| LEDs Off | No Power |
+| Blinking Alternating Red | No valid CAN/PWM signal |
+| Blinking Alternating Orange | CAN detected but no Phoenix running |
+| Blinking Simultaneous Orange | Valid CAN signal, device disabled |
+| Both Solid Orange | Enabled with neutral output |
+| Blinking Simultaneous Red | Driving in reverse |
+| Blinking Simultaneous Green | Driving forward |
+| Offset Alternating Red/Off | Device limit reached |
+| Offset Orange/Off | Thermal cutoff |
+| Alternate Red/Green | Pro-only command while unlicensed |
+| Alternate Red/Orange | Damaged Hardware |
+| Single LED alternates Green/Orange | Device in bootloader |
+
+### Talon FX B/C CAL Blink Codes
+
+| B/C CAL Button Color | Device State |
+|---|---|
+| Solid Red | Brake Mode |
+| Off | Coast Mode |
+
+## SPARK-MAX Motor Controller
+
+![Table listing the SPARKMAX blink codes.](./images/status-lights/sparkMAXLight.png)
+
+## REV Robotics SPARK
+
+![Table of the SPARK blink codes.](./images/status-lights/sparkLight.png)
+
+## Victor-SP Motor Controller
+
+<Img src="./images/status-lights/victorSPLight.png" alt="Status LEDs on either side of the center of the Victor-SP." width={600} />
+
+Brake/Coast/Cal Button/LED - Red if the controller is in brake mode, off if the controller is in coast mode
+
+### Status
+
+<table>
+<tbody>
+<tr>
+<td rowSpan={2}>
+
+Green
+
+</td>
+<td>
+
+Solid
+
+</td>
+<td>
+
+Full forward output
+
+</td>
+</tr>
+<tr>
+<td>
+
+Blinking
+
+</td>
+<td>
+
+Proportional to forward output voltage
+
+</td>
+</tr>
+<tr>
+<td rowSpan={2}>
+
+Red
+
+</td>
+<td>
+
+Solid
+
+</td>
+<td>
+
+Full reverse output
+
+</td>
+</tr>
+<tr>
+<td>
+
+Blinking
+
+</td>
+<td>
+
+Proportional to reverse output voltage
+
+</td>
+</tr>
+<tr>
+<td>
+
+Orange
+
+</td>
+<td>
+
+Solid
+
+</td>
+<td>
+
+FRC robot disabled, PWM signal lost, or signal in deadband range (+/- 4% output)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Red/Green
+
+</td>
+<td>
+
+Blinking
+
+</td>
+<td>
+
+Ready for calibration. Several green flashes indicates successful calibration, and red several times indicates unsuccessful calibration.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Talon Motor Controller
+
+![Talon motor controller with a single multicolor LED in the bottom right corner.](./images/status-lights/talonsr-status-light.png)
+
+<table>
+<tbody>
+<tr>
+<td rowSpan={2}>
+
+Green
+
+</td>
+<td>
+
+Solid
+
+</td>
+<td>
+
+Full forward output
+
+</td>
+</tr>
+<tr>
+<td>
+
+Blinking
+
+</td>
+<td>
+
+Proportional to forward output voltage
+
+</td>
+</tr>
+<tr>
+<td rowSpan={2}>
+
+Red
+
+</td>
+<td>
+
+Solid
+
+</td>
+<td>
+
+Full reverse output
+
+</td>
+</tr>
+<tr>
+<td>
+
+Blinking
+
+</td>
+<td>
+
+Proportional to reverse output voltage
+
+</td>
+</tr>
+<tr>
+<td rowSpan={2}>
+
+Orange
+
+</td>
+<td>
+
+Solid
+
+</td>
+<td>
+
+No CAN devices are connected
+
+</td>
+</tr>
+<tr>
+<td>
+
+Blinking
+
+</td>
+<td>
+
+Disabled state, PWM signal lost, FRC robot disabled, or signal in deadband range (+/- 4% output)
+
+</td>
+</tr>
+<tr>
+<td colSpan={2}>
+
+Off
+
+</td>
+<td>
+
+No input power to Talon
+
+</td>
+</tr>
+<tr>
+<td>
+
+Red/Green
+
+</td>
+<td>
+
+Flashing
+
+</td>
+<td>
+
+Ready for calibration. Several green flashes indicates successful calibration, and red several times indicates unsuccessful calibration.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Venom Motor Controller
+
+![The LED blink codes for the Venom.](./images/status-lights/venom.png)
+
+## REV Robotics Servo Power Module
+
+<Img src="./images/status-lights/rev-robotics-servo-power-module.png" alt="One power LED and a status LED for each channel all down the center." width={400} />
+
+### Status LEDs
+
+Each channel has a corresponding status LED that will indicate the sensed state of the connected [PWM](term:PWM) signal. The table below describes each state's corresponding LED pattern.
+
+| State | Pattern |
+|---|---|
+| No Signal | Blinking Amber |
+| Left/Reverse Signal | Solid Red |
+| Center/Neutral Signal | Solid Amber |
+| Right/Forward Signal | Solid Green |
+
+- 6V Power LED off, dim, or flickering with power applied = Over-current shutdown
+
+## REV Robotics Servo Hub
+
+[REV Servo Hub Status LED Patterns](https://docs.revrobotics.com/rev-crossover-products/servo/servo-hub/servo-hub-status-led-patterns)
+
+### General Status LED
+
+| LED Color | Status |
+|---|---|
+| Magenta Blinking | Powered on but not connected to a controller or the REV Hardware Client |
+| Blue Solid | Connected to REV Hardware Client |
+| Solid Cyan | Connected to a roboRIO or CAN controller |
+| Green Solid | Connected to a Control Hub or RS-485 controller |
+| Orange/Cyan Blinking | Battery voltage is lower than 5.5V |
+| Orange/Yellow Blinking | CAN fault detected |
+| Orange/Magenta Blinking | Overcurrent fault |
+
+## CANCoder Encoder
+
+<Img src="./images/status-lights/cancoder-status-lights.png" alt="LED at the top of the encoder." width={400} />
+
+<table>
+<thead>
+<tr>
+<th>
+
+LED Color
+
+</th>
+<th>
+
+LED Brightness
+
+</th>
+<th>
+
+CAN Bus detection
+
+</th>
+<th>
+
+Magnet Field Strength
+
+</th>
+<th>
+
+Description
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+Off
+
+</td>
+<td>
+
+Off
+
+</td>
+<td></td>
+<td></td>
+<td>
+
+CANCoder is not powered
+
+</td>
+</tr>
+<tr>
+<td>
+
+Yellow/Green
+
+</td>
+<td>
+
+Bright
+
+</td>
+<td></td>
+<td></td>
+<td>
+
+Device is in boot-loader. See user manual for more information.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Slow Red Blink
+
+</td>
+<td>
+
+Bright
+
+</td>
+<td>
+
+CAN bus has been lost
+
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+Rapid Red Blink
+
+</td>
+<td rowSpan={3}>
+
+Dim
+
+</td>
+<td rowSpan={3}>
+
+CAN bus never detected since boot
+
+</td>
+<td>
+
+Magnet is out of range (\<25mT or \>135mT)
+
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+Rapid Yellow Blink
+
+</td>
+<td>
+
+Magnet in range with slightly reduced accuracy (25-45mT or 75-135mT)
+
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+Rapid Green Blink
+
+</td>
+<td>
+
+Magnet in range (between 45mT - 75mT)
+
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+Rapid Red Blink
+
+</td>
+<td rowSpan={3}>
+
+Bright
+
+</td>
+<td rowSpan={3}>
+
+CAN bus present
+
+</td>
+<td>
+
+Magnet is out of range (\<25mT or \>135mT)
+
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+Rapid Yellow Blink
+
+</td>
+<td>
+
+Magnet in range with slightly reduced accuracy (25-45mT or 75-135mT)
+
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+Rapid Green Blink
+
+</td>
+<td>
+
+Magnet in range (between 45mT - 75mT)
+
+</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+## CANivore
+
+![Table showing canivore status lights](./images/status-lights/canivore-status-light.png)

@@ -1,33 +1,42 @@
+# Read the Docs builds the Astro site with Node (no Sphinx). The output only uses relative
+# links, so the same files work under /<lang>/<version>/ and inside the htmlzip (file://).
 version: 2
-
-sphinx:
-  builder: html
-  configuration: source/conf.py
-  fail_on_warning: true
-
-python:
-   install:
-      - method: uv
-        command: sync
 
 build:
   os: ubuntu-24.04
   tools:
-    python: "3.13"
+    nodejs: "22"
   apt_packages:
-    - librsvg2-bin
+    # Chromium (Playwright) dependencies for the PDF
+    - libnss3
+    - libatk1.0-0t64
+    - libatk-bridge2.0-0t64
+    - libcups2t64
+    - libxkbcommon0
+    - libxcomposite1
+    - libxdamage1
+    - libxrandr2
+    - libgbm1
+    - libpango-1.0-0
+    - libcairo2
+    - libasound2t64
   jobs:
     post_checkout:
       - git fetch --unshallow || true
+    install:
+      - npm ci
     build:
+      html:
+        - npm run build
+        - mkdir -p $READTHEDOCS_OUTPUT/html && cp -r dist/. $READTHEDOCS_OUTPUT/html/
       htmlzip:
-        - mkdir --parents _readthedocs/htmlzip
-        # Output to an intermediate directory because RTD doesn't like extra content in the directory. $READTHEDOCS_PROJECT is chosen so that frc-docs-latest is the root directory of the zip
-        # Disable photofinish here to save installer size
-        - PHOTOFINISH_DISABLED=True uv run sphinx-build -T -W --keep-going -b html -d _build/doctrees -D language=$READTHEDOCS_LANGUAGE source $READTHEDOCS_OUTPUT/$READTHEDOCS_PROJECT
-        - cd $READTHEDOCS_OUTPUT ; zip --recurse-path --symlinks htmlzip/$READTHEDOCS_PROJECT.zip $READTHEDOCS_PROJECT
+        # $READTHEDOCS_PROJECT is the root folder of the zip (e.g. frc-docs-latest), as before
+        - node scripts/htmlzip.mjs dist $READTHEDOCS_OUTPUT/htmlzip/$READTHEDOCS_PROJECT.zip $READTHEDOCS_PROJECT
+      pdf:
+        - npx playwright install chromium
+        - BUILD_PRINT=1 node node_modules/astro/bin/astro.mjs build --outDir dist-print && node scripts/postbuild.mjs dist-print
+        - PDF_DIST=dist-print node scripts/pdf.mjs $READTHEDOCS_OUTPUT/pdf/$READTHEDOCS_PROJECT.pdf
 
- 
 formats:
   - htmlzip
   - pdf

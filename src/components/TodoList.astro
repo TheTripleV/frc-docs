@@ -1,0 +1,25 @@
+---
+// Lists every `:::todo` block of the site (was Sphinx's todolist directive).
+import fs from "node:fs";
+import { loadDocs } from "../lib/toctree.mjs";
+import { markdownToHtml } from "../lib/markdown.mjs";
+import { pageHref } from "../lib/docname";
+
+const todos: { docname: string; title: string; html: string }[] = [];
+for (const [docname, doc] of loadDocs()) {
+  if (doc.draft) continue;
+  const src = fs.readFileSync(doc.file, "utf8");
+  for (const m of src.matchAll(/^(:{3,})todo\b[^\n]*\n([\s\S]*?)\n\1\s*$/gm)) {
+    todos.push({ docname, title: doc.title, html: await markdownToHtml(m[2].replace(/<[^>]+>/g, "")) });
+  }
+}
+---
+
+{todos.map((t) => (
+  <aside class="starlight-aside starlight-aside--note admonition admonition-todo">
+    <div class="starlight-aside__content" set:html={t.html} />
+    <p class="todo-origin">
+      (The original entry is located in <a href={pageHref(t.docname)}>{t.title}</a>.)
+    </p>
+  </aside>
+))}

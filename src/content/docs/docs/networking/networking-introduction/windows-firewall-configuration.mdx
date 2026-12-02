@@ -1,0 +1,65 @@
+---
+title: "Windows Firewall Configuration"
+---
+
+Many of the programming tools used in FRC® need network access for various reasons. Depending on the exact configuration, the Windows Firewall may potentially interfere with this access for one or more of these programs.
+
+## Disabling Windows Firewall
+
+:::important
+Disabling your firewall requires administrator privileges to the PC. Additionally note that disabling the firewall is not recommended for computers that connect to the internet.
+:::
+
+The easiest solution is to disable the Windows Firewall. Teams should beware that this does make the PC potentially more vulnerable to malware attacks if connecting to the internet.
+
+Click <Gui>Start</Gui> -\> <Gui>Settings</Gui>
+
+![Setting gear icon under the start menu.](./images/windows-firewall/select-settings.png)
+
+Click <Gui>Update & Security</Gui>
+
+![Click the "Update & Security" category.](./images/windows-firewall/select-update-security.png)
+
+In the right pane, select <Gui>Open Windows Security</Gui>
+
+![Click the "Open Windows Security" button at the top of the right pane.](./images/windows-firewall/open-windows-security.png)
+
+In the left pane, select <Gui>Firewall and network protection</Gui>
+
+![Left pane option on the Security at a glance page.](./images/windows-firewall/select-firewall.png)
+
+Click on **each** of the highlighted options
+
+![Click on the three highlighted options: Domain network, Private network, and Public Network.](./images/windows-firewall/select-network.png)
+
+Then click on the **On** toggle to turn it off.
+
+![The toggle button in the center for each option.](./images/windows-firewall/disable-firewall-toggle.png)
+
+## Whitelisting Apps
+
+Alternatively, you can add exceptions to the Firewall for any FRC programs you are having issues with.
+
+Click <Gui>Start</Gui> -\> <Gui>Settings</Gui>
+
+![The settings gear icon in the start menu.](./images/windows-firewall/select-settings.png)
+
+Click <Gui>Update & Security</Gui>
+
+![Update & Security category.](./images/windows-firewall/select-update-security.png)
+
+In the right pane, select <Gui>Open Windows Security</Gui>
+
+![Choose "Open Windows Security"](./images/windows-firewall/open-windows-security.png)
+
+In the left pane, select <Gui>Firewall and network protection</Gui>
+
+![Choose "Firewall & Network protection" in the left pane.](./images/windows-firewall/select-firewall.png)
+
+At the bottom of the window, select <Gui>Allow an app through firewall</Gui>
+
+![Choose "Allow an app through firewall" in the center of the screen.](./images/windows-firewall/add-to-firewall.png)
+
+For each FRC program you are having an issue with, make sure that it appears in the list and that it has a check in each of the 3 columns. If you need to change a setting, you may need to click the <Gui>Change settings</Gui> button in the top right before changing the settings. If the program is not in the list at all, click the <Gui>Allow another program...</Gui> button and browse to the location of the program to add it.
+
+![Modify the list presented using the checkboxes to the right of each item.](./images/windows-firewall/allow-through-firewall.png)

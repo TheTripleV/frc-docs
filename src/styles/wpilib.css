@@ -1,0 +1,613 @@
+/* WPILib branding and the styles of the MDX components. */
+
+:root {
+  --wpilib-blue: #003974;
+  --sl-color-accent-low: #0a2343;
+  --sl-color-accent: #3d7ad6;
+  --sl-color-accent-high: #c5d9f7;
+  --sl-content-width: 56rem; /* like the 900px furo article */
+  --sl-sidebar-width: 19rem;
+}
+:root[data-theme="light"] {
+  --sl-color-accent-low: #cfe0f7;
+  --sl-color-accent: #003974;
+  --sl-color-accent-high: #00254b;
+}
+
+/* Top color bar (red / orange / blue) */
+body::before {
+  content: "";
+  display: block;
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  z-index: 100;
+  background: linear-gradient(90deg, #ed1c24 0%, #ed1c24 33%, #f57e25 33%, #f57e25 67%, #009cd7 67%);
+}
+
+/* Sidebar: WPILib blue like the furo theme options */
+.sidebar-pane {
+  background-color: var(--wpilib-blue) !important;
+  --sl-color-hairline-light: #ffffff22;
+}
+.wpilib-nav {
+  font-size: var(--sl-text-sm);
+  color: #d9d9d9;
+}
+.wpilib-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.wpilib-nav ul ul {
+  padding-inline-start: 0.9rem;
+}
+.wpilib-nav__group + .wpilib-nav__group {
+  margin-top: 1rem;
+}
+.wpilib-nav__caption {
+  color: #9ea5b0;
+  font-weight: 600;
+  font-size: var(--sl-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 0.3rem;
+}
+.wpilib-nav a {
+  display: block;
+  padding: 0.25rem 0.4rem;
+  color: #d9d9d9;
+  text-decoration: none;
+  border-radius: 0.2rem;
+  line-height: 1.3;
+}
+.wpilib-nav ul ul a {
+  color: #acb1b9;
+}
+.wpilib-nav a:hover {
+  background: #023160;
+  color: #fff;
+}
+.wpilib-nav a[aria-current="page"] {
+  color: #fff;
+  font-weight: 600;
+  background: #ffffff1a;
+}
+.wpilib-nav summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+.wpilib-nav summary::-webkit-details-marker {
+  display: none;
+}
+.wpilib-nav summary > a {
+  flex: 1;
+}
+.wpilib-nav summary .toggle {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.wpilib-nav summary .toggle::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-inline-end: 2px solid #acb1b9;
+  border-bottom: 2px solid #acb1b9;
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+:root[dir="rtl"] .wpilib-nav summary .toggle::before {
+  transform: rotate(45deg);
+}
+.wpilib-nav details[open] > summary .toggle::before {
+  transform: rotate(45deg);
+}
+.site-title img {
+  max-height: 2.5rem;
+  width: auto;
+}
+
+/* Header links (game manual, Q&A, present) */
+.wpilib-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+}
+.wpilib-header > :first-child {
+  flex: 1;
+}
+.wpilib-header__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 1rem;
+  align-items: center;
+  font-size: var(--sl-text-sm);
+  white-space: nowrap;
+}
+.wpilib-header__links a {
+  color: var(--sl-color-gray-2);
+  text-decoration: none;
+}
+.wpilib-header__links a:hover {
+  color: var(--sl-color-white);
+}
+
+/* Presentation mode (?present) */
+:root[data-present] header.header,
+:root[data-present] #starlight__sidebar,
+:root[data-present] .right-sidebar-container,
+:root[data-present] starlight-menu-button,
+:root[data-present] footer {
+  display: none !important;
+}
+:root[data-present] {
+  --sl-content-width: 80rem;
+  --sl-nav-height: 0rem;
+  --sl-content-inline-start: 0rem;
+  font-size: 125%;
+}
+
+/* Version warning banner */
+.wpilib-version-warning {
+  background: #fff3cd;
+  color: #664d03;
+}
+.wpilib-version-warning a {
+  color: #664d03 !important;
+  text-decoration: underline;
+}
+
+/* GUI labels / keyboard keys */
+.guilabel {
+  border: 1px solid var(--sl-color-gray-5);
+  background: var(--sl-color-gray-6);
+  border-radius: 0.2em;
+  padding: 0 0.3em;
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+.sl-markdown-content kbd {
+  border: 1px solid var(--sl-color-gray-4);
+  border-bottom-width: 2px;
+  border-radius: 0.25em;
+  padding: 0 0.3em;
+  font-family: var(--sl-font-mono);
+  font-size: 0.85em;
+}
+
+/* Images, figures, videos */
+.sl-markdown-content img,
+.sl-markdown-content video {
+  max-width: 100%;
+  height: auto;
+}
+.sl-markdown-content .wpilib-figure,
+.sl-markdown-content .wpilib-video {
+  margin-block: 1rem;
+  max-width: 100%;
+}
+.wpilib-figure figcaption,
+.wpilib-video figcaption {
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-2);
+  text-align: center;
+  margin-top: 0.4rem;
+}
+.align-center,
+figure.align-center {
+  display: block;
+  margin-inline: auto;
+  text-align: center;
+}
+figure.align-center img {
+  margin-inline: auto;
+}
+.align-left {
+  float: inline-start;
+  margin-inline-end: 1rem;
+}
+.align-right {
+  float: inline-end;
+  margin-inline-start: 1rem;
+}
+.sl-markdown-content video {
+  cursor: pointer;
+}
+.wpilib-youtube {
+  max-width: 100%;
+  margin: 1rem auto;
+}
+.wpilib-youtube iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Tabs */
+.wpilib-tabs {
+  display: block;
+  margin-block: 1rem;
+}
+.wpilib-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--sl-color-gray-5);
+}
+.wpilib-tabs:not(.is-enhanced) > .wpilib-tabs__list {
+  display: none;
+}
+.wpilib-tabs__tab {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  padding: 0.4rem 1rem;
+  color: var(--sl-color-gray-3);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wpilib-tabs__tab[aria-selected="true"] {
+  color: var(--sl-color-accent-high);
+  border-bottom-color: var(--sl-color-accent);
+}
+:root[data-theme="light"] .wpilib-tabs__tab[aria-selected="true"] {
+  color: var(--sl-color-accent);
+}
+.wpilib-tab-panel {
+  padding-top: 0.75rem;
+}
+.wpilib-tab-panel > :first-child + * {
+  margin-top: 0;
+}
+.wpilib-tabs.is-enhanced .wpilib-tab-panel__label {
+  display: none;
+}
+.wpilib-tab-panel__label {
+  font-weight: 600;
+}
+
+/* Cards / grid / buttons (sphinx-design) */
+.wpilib-grid {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(var(--cols-xs), minmax(0, 1fr));
+  margin-block: 1rem;
+}
+@media (min-width: 576px) {
+  .wpilib-grid {
+    grid-template-columns: repeat(var(--cols-sm), minmax(0, 1fr));
+  }
+}
+@media (min-width: 768px) {
+  .wpilib-grid {
+    grid-template-columns: repeat(var(--cols-md), minmax(0, 1fr));
+  }
+}
+@media (min-width: 1200px) {
+  .wpilib-grid {
+    grid-template-columns: repeat(var(--cols-lg), minmax(0, 1fr));
+  }
+}
+.sl-markdown-content .wpilib-grid > * {
+  margin: 0;
+}
+.wpilib-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.4rem;
+  box-shadow: var(--sl-shadow-sm);
+  overflow: hidden;
+  padding: 0 1rem 1rem;
+  margin-block: 1rem;
+}
+.sl-markdown-content .wpilib-card > * + * {
+  margin-top: 0.75rem;
+}
+.wpilib-card__header {
+  margin: 0 -1rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--sl-color-gray-5);
+  font-weight: 600;
+}
+.wpilib-card--success .wpilib-card__header {
+  background: #198754;
+  color: #fff;
+}
+.wpilib-card--info .wpilib-card__header {
+  background: #0d6efd;
+  color: #fff;
+}
+.wpilib-card--warning .wpilib-card__header {
+  background: #ffc107;
+  color: #000;
+}
+.wpilib-card--danger .wpilib-card__header {
+  background: #dc3545;
+  color: #fff;
+}
+.wpilib-card__footer {
+  margin-top: auto !important;
+  padding-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.sl-markdown-content .wpilib-card__footer > * {
+  margin: 0;
+}
+.wpilib-button {
+  display: inline-block;
+  text-align: center;
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.3rem;
+  border: 1px solid var(--sl-color-accent);
+  background: var(--sl-color-accent);
+  color: var(--sl-color-white) !important;
+  text-decoration: none !important;
+  font-weight: 600;
+}
+:root[data-theme="light"] .wpilib-button {
+  color: #fff !important;
+}
+.wpilib-button--outline {
+  background: transparent;
+  color: var(--sl-color-accent-high) !important;
+}
+:root[data-theme="light"] .wpilib-button--outline {
+  color: var(--sl-color-accent) !important;
+}
+.wpilib-button--outline:hover {
+  background: var(--sl-color-accent);
+  color: #fff !important;
+}
+.wpilib-button--expand {
+  display: block;
+  width: 100%;
+}
+.wpilib-button--shadow {
+  box-shadow: var(--sl-shadow-sm);
+}
+
+/* Admonitions: extra Sphinx types on top of Starlight asides */
+.admonition-important {
+  --sl-color-asides-text-accent: var(--sl-color-purple-high);
+}
+.admonition-todo {
+  border-style: dashed;
+}
+.todo-origin {
+  font-size: var(--sl-text-sm);
+  font-style: italic;
+}
+
+/* details (collapse) */
+.sl-markdown-content details {
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 4px;
+  padding: 0.5em;
+  margin: 0.5em 0 1.5em;
+}
+.sl-markdown-content summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Glossary & definition lists */
+.sl-markdown-content dl dt {
+  font-weight: 600;
+  margin-top: 1rem;
+}
+.sl-markdown-content dl dd {
+  margin-inline-start: 1.5rem;
+}
+.sl-markdown-content dl.glossary dt {
+  scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+}
+.sl-markdown-content dl dt:target {
+  background: var(--sl-color-accent-low);
+}
+
+/* Glossary term links + hover tooltip */
+.sl-markdown-content a.term {
+  text-decoration-style: dotted;
+}
+.wpilib-tooltip {
+  position: absolute;
+  z-index: 1000;
+  max-width: 28rem;
+  background: var(--sl-color-bg-nav);
+  color: var(--sl-color-text);
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.4rem;
+  box-shadow: var(--sl-shadow-lg);
+  padding: 0.6rem 0.8rem;
+  font-size: var(--sl-text-sm);
+}
+.wpilib-tooltip p {
+  margin: 0;
+}
+
+/* Inline toctree */
+.toctree-wrapper .caption {
+  font-weight: 600;
+}
+
+/* Only html / only print */
+.only-print {
+  display: none;
+}
+@media print {
+  .only-print {
+    display: block;
+  }
+  .only-html {
+    display: none;
+  }
+  .wpilib-tab-panel[hidden] {
+    display: block !important;
+  }
+  .wpilib-tabs__list {
+    display: none !important;
+  }
+  .wpilib-tab-panel__label {
+    display: block !important;
+  }
+  .wpilib-youtube iframe {
+    display: none;
+  }
+}
+
+/* Search */
+.wpilib-search__open {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  background: var(--sl-color-black);
+  color: var(--sl-color-gray-2);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--sl-text-sm);
+  min-width: 2.5rem;
+}
+@media (min-width: 50rem) {
+  .wpilib-search__open {
+    width: 100%;
+    max-width: 22rem;
+  }
+  .wpilib-search__open kbd {
+    margin-inline-start: auto;
+    font-size: var(--sl-text-xs);
+  }
+}
+.wpilib-search__dialog {
+  margin: 4rem auto auto;
+  width: min(48rem, 95vw);
+  max-height: 80vh;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.6rem;
+  background: var(--sl-color-bg);
+  color: var(--sl-color-text);
+  padding: 1rem;
+}
+.wpilib-search__dialog::backdrop {
+  background: #0008;
+}
+.wpilib-search__form {
+  display: flex;
+  gap: 0.5rem;
+}
+.wpilib-search__form input {
+  flex: 1;
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid var(--sl-color-gray-4);
+  border-radius: 0.3rem;
+  background: var(--sl-color-black);
+  color: inherit;
+}
+.wpilib-search__close {
+  font: inherit;
+  background: none;
+  border: 0;
+  color: var(--sl-color-accent-high);
+  cursor: pointer;
+}
+.wpilib-search__results {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.wpilib-search__results a {
+  display: block;
+  padding: 0.5rem;
+  border-radius: 0.3rem;
+  color: inherit;
+  text-decoration: none;
+}
+.wpilib-search__results a:hover,
+.wpilib-search__results a:focus {
+  background: var(--sl-color-gray-6);
+}
+.wpilib-search__results span {
+  display: block;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
+.wpilib-search__status {
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
+
+/* Controls simulations */
+.viz-div {
+  margin: 10px 0;
+  border: 3px solid var(--sl-color-gray-5);
+}
+.viz-div .flex-grid {
+  display: flex;
+  margin: 5px;
+}
+@media (max-width: 800px) {
+  .viz-div .flex-grid {
+    display: block;
+  }
+}
+.viz-div .col {
+  flex: 1;
+  min-height: 300px;
+  max-height: 300px;
+  margin: 5px;
+}
+
+.wpilib-copyright {
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+  text-align: center;
+}
+
+/* Right-to-left languages: keep code left-to-right (was wpilib-rtl.css) */
+:root[dir="rtl"] code,
+:root[dir="rtl"] pre,
+:root[dir="rtl"] .expressive-code {
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+/* Header in WPILib blue (the logo is white) */
+header.header {
+  background-color: var(--wpilib-blue);
+  border-bottom-color: #ffffff22;
+  --sl-color-gray-1: #fff;
+  --sl-color-gray-2: #d9d9d9;
+  --sl-color-gray-3: #c0c6cf;
+  --sl-color-gray-5: #ffffff44;
+  --sl-color-white: #fff;
+  --sl-color-text-accent: #fff;
+  color: #fff;
+}
+header.header .wpilib-search__open {
+  background: #ffffff14;
+  color: #e6e9ee;
+}
+header.header select,
+header.header starlight-theme-select {
+  color: #fff;
+}
+
+@media print {
+  body::before {
+    display: none;
+  }
+}

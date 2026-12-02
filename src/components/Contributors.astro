@@ -1,0 +1,53 @@
+---
+// Top GitHub contributors of a repository (was sphinx_contributors).
+import { fetchJson } from "../lib/remote.mjs";
+import { isPrBuild } from "../lib/site.mjs";
+
+interface Props {
+  repo: string;
+  limit?: number;
+  order?: "ASC" | "DESC";
+  exclude?: string;
+  avatars?: boolean;
+  contributions?: boolean;
+}
+const { repo, limit, order = "DESC", exclude = "", avatars, contributions } = Astro.props;
+let list: any[] = [];
+if (!isPrBuild) {
+  try {
+    for (let page = 1; page <= 10; page++) {
+      const batch = await fetchJson(`https://api.github.com/repos/${repo}/contributors?per_page=100&page=${page}`);
+      list.push(...batch);
+      if (batch.length < 100) break;
+    }
+  } catch (e) {
+    console.warn(`[wpilib-docs] Contributors ${repo}: ${e}`);
+  }
+}
+const excluded = new Set(
+  exclude
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean),
+);
+list = list.filter((c) => !excluded.has(c.login) && c.type !== "Bot");
+list.sort((a, b) =>
+  order.toUpperCase() === "ASC" ? a.contributions - b.contributions : b.contributions - a.contributions,
+);
+if (limit) list = list.slice(0, limit);
+---
+
+<ul class={`wpilib-contributors ${avatars ? "wpilib-contributors--avatars" : ""}`}>
+  {list.map((c) => (
+    <li>
+      {avatars && <img src={`${c.avatar_url}&s=48`} alt="" width="24" height="24" loading="lazy" />}
+      <a href={c.html_url}>{c.login}</a>
+      {contributions && ` - ${c.contributions} ${c.contributions === 1 ? "contribution" : "contributions"}`}
+    </li>
+  ))}
+  {list.length === 0 && (
+    <li>
+      <a href={`https://github.com/${repo}/graphs/contributors`}>{`https://github.com/${repo}/graphs/contributors`}</a>
+    </li>
+  )}
+</ul>

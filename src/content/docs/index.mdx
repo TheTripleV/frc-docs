@@ -1,0 +1,374 @@
+---
+title: "FIRST Control System"
+head:
+  - tag: meta
+    attrs:
+      name: "google-site-verification"
+      content: "POR_nG8b56eXGxmUIutST7jcA_Vl58ypSdJTzJ1g0zg"
+toctree:
+  - caption: "Zero to Robot"
+    maxdepth: 1
+    hidden: true
+    titlesonly: true
+    entries:
+      - "docs/zero-to-robot/introduction"
+      - "docs/zero-to-robot/step-1/index"
+      - "docs/zero-to-robot/step-2/index"
+      - "docs/zero-to-robot/step-3/index"
+      - "docs/zero-to-robot/step-4/index"
+  - caption: "Control System Overviews"
+    maxdepth: 1
+    hidden: true
+    entries:
+      - "docs/controls-overviews/control-system-hardware"
+      - "docs/controls-overviews/control-system-software"
+  - caption: "Programming Basics"
+    maxdepth: 1
+    hidden: true
+    entries:
+      - "docs/software/what-is-wpilib"
+      - "docs/yearly-overview/index"
+      - "docs/software/vscode-overview/index"
+      - "docs/software/dashboards/index"
+      - "docs/software/telemetry/index"
+      - "docs/software/python/index"
+      - "docs/software/hardware-apis/index"
+      - "docs/software/can-devices/index"
+      - "docs/software/basic-programming/index"
+      - "docs/software/support/support-resources"
+      - "docs/software/frc-glossary"
+  - caption: "API Docs"
+    maxdepth: 1
+    hidden: true
+    entries:
+      - title: "WPILib Java API Docs"
+        href: "https://github.wpilib.org/allwpilib/docs/beta/java/index.html"
+      - title: "WPILib C++ API Docs"
+        href: "https://github.wpilib.org/allwpilib/docs/beta/cpp/index.html"
+      - title: "WPILib Python API Docs"
+        href: "https://robotpy.readthedocs.io/projects/robotpy/en/stable/"
+  - caption: "Software Tools"
+    maxdepth: 1
+    hidden: true
+    entries:
+      - "docs/software/firstdriverstation/index"
+      - "docs/software/wpilib-tools/robot-simulation/index"
+      - "docs/software/wpilib-tools/outlineviewer/index"
+      - "docs/software/wpilib-tools/wpical/index"
+  - caption: "Advanced Programming"
+    maxdepth: 1
+    hidden: true
+    entries:
+      - "docs/software/vision-processing/index"
+      - "docs/software/commandbased/index"
+      - "docs/software/kinematics-and-odometry/index"
+      - "docs/software/networktables/index"
+      - "docs/software/pathplanning/index"
+      - "docs/software/systemcore-info/index"
+      - "docs/software/advanced-gradlerio/index"
+      - "docs/software/advanced-controls/index"
+      - "docs/software/convenience-features/index"
+  - caption: "Examples and Tutorials"
+    maxdepth: 1
+    hidden: true
+    entries:
+      - "docs/software/examples-tutorials/wpilib-examples"
+      - "docs/software/examples-tutorials/third-party-examples"
+  - caption: "Hardware"
+    maxdepth: 1
+    hidden: true
+    entries:
+      - "docs/hardware/hardware-basics/index"
+      - "docs/hardware/hardware-tutorials/index"
+      - "docs/hardware/sensors/index"
+  - caption: "Romi and XRP Support"
+    maxdepth: 1
+    hidden: true
+    entries:
+      - "docs/romi-robot/index"
+      - "docs/xrp-robot/index"
+  - caption: "Robot Networking"
+    maxdepth: 1
+    hidden: true
+    entries:
+      - "docs/networking/networking-introduction/index"
+      - "docs/networking/networking-utilities/index"
+  - caption: "Contributing"
+    maxdepth: 1
+    hidden: true
+    entries:
+      - "docs/contributing/wpilib-docs/index"
+      - "docs/contributing/wpilib/index"
+  - caption: "Legal"
+    maxdepth: 1
+    hidden: true
+    entries:
+      - "docs/legal/privacy-policy"
+  - caption: "Issues"
+    maxdepth: 1
+    hidden: true
+    entries:
+      - title: "Report a Documentation Issue"
+        href: "https://github.com/wpilibsuite/wpilib-docs/issues"
+---
+
+{/* WPILib Documentation master file, created by
+sphinx-quickstart on Fri Apr  5 23:28:43 2019.
+You can adapt this file completely to your liking, but it should at least
+contain the root `toctree` directive. */}
+
+Welcome to the *FIRST*® Control System Documentation! This site contains everything you need to know for programming a competition robot using WPILib!
+
+Community translations can be found in a variety of languages in the menu towards the bottom-right of the screen.
+
+<Grid cols="1 2 2 2" gutter={3}>
+
+<Card header="success">
+
+<CardHeader>
+
+**Returning Teams**
+
+</CardHeader>
+
+If you are a returning team, please check out the overview of changes for 2027, known issues, and quick start guide for updating.
+
+<CardFooter>
+
+<ButtonLink href="./docs/yearly-overview/yearly-changelog.mdx" color="primary" shadow align="center" expand outline>Changelog</ButtonLink>
+
+<ButtonLink href="./docs/yearly-overview/known-issues.mdx" color="primary" shadow align="center" expand outline>Known Issues</ButtonLink>
+
+<ButtonLink href="./docs/yearly-overview/returning-quickstart.mdx" color="primary" shadow align="center" expand outline>Quick Start</ButtonLink>
+
+</CardFooter>
+
+</Card>
+
+<Card header="info">
+
+<CardHeader>
+
+**New Teams**
+
+</CardHeader>
+
+The Zero-to-Robot tutorial will guide you through preparation, wiring, and programming a basic robot!
+
+<CardFooter>
+
+<ButtonLink href="./docs/zero-to-robot/introduction.mdx" color="primary" shadow align="center" expand outline>Go to Zero-to-Robot</ButtonLink>
+
+</CardFooter>
+
+</Card>
+
+</Grid>
+
+<Grid cols="1 2 2 2" gutter={3}>
+
+<Card header="info">
+
+<CardHeader>
+
+**Hardware Overview**
+
+</CardHeader>
+
+An overview of the hardware components available to teams.
+
+<CardFooter>
+
+<ButtonLink href="./docs/controls-overviews/control-system-hardware.mdx" color="primary" align="center" expand outline>Go to Hardware Overview</ButtonLink>
+
+</CardFooter>
+
+</Card>
+
+<Card header="info">
+
+<CardHeader>
+
+**Software Overview**
+
+</CardHeader>
+
+An overview of the software components and tools available to teams.
+
+<CardFooter>
+
+<ButtonLink href="./docs/controls-overviews/control-system-software.mdx" color="primary" shadow align="center" expand outline>Go to Software Overview</ButtonLink>
+
+</CardFooter>
+
+</Card>
+
+</Grid>
+
+<Grid cols="1 2 3 3" gutter={3}>
+
+<Card header="info">
+
+<CardHeader>
+
+**Programming Basics**
+
+</CardHeader>
+
+Documentation that is useful throughout a team's programming process.
+
+<CardFooter>
+
+<ButtonLink href="./stubs/programming-basics-stub.mdx" color="primary" shadow align="center" expand outline>View articles</ButtonLink>
+
+</CardFooter>
+
+</Card>
+
+<Card header="info">
+
+<CardHeader>
+
+**Advanced Programming**
+
+</CardHeader>
+
+Documentation that is suited toward veteran teams. This includes content such as Path Planning and Kinematics.
+
+<CardFooter>
+
+<ButtonLink href="./stubs/advanced-programming-stub.mdx" color="primary" shadow align="center" expand outline>View articles</ButtonLink>
+
+</CardFooter>
+
+</Card>
+
+<Card header="info">
+
+<CardHeader>
+
+**Hardware**
+
+</CardHeader>
+
+Hardware tutorials and content available for teams.
+
+<CardFooter>
+
+<ButtonLink href="./stubs/hardware-stub.mdx" color="primary" shadow align="center" expand outline>View articles</ButtonLink>
+
+</CardFooter>
+
+</Card>
+
+<Card header="info">
+
+<CardHeader>
+
+**Romi and XRP Robots**
+
+</CardHeader>
+
+The Romi and XRP robots are low-cost platforms for practicing WPILib programming.
+
+<CardFooter>
+
+<ButtonLink href="./docs/romi-robot/index.mdx" color="primary" shadow align="center" expand outline>View Romi articles</ButtonLink>
+
+<ButtonLink href="./docs/xrp-robot/index.mdx" color="primary" shadow align="center" expand outline>View XRP articles</ButtonLink>
+
+</CardFooter>
+
+</Card>
+
+<Card header="info">
+
+<CardHeader>
+
+**API Documentation**
+
+</CardHeader>
+
+Java, C++, and Python class documentation.
+
+<ButtonLink href="https://github.wpilib.org/allwpilib/docs/beta/java/index.html" color="primary" shadow align="center" expand outline>Java</ButtonLink>
+
+<ButtonLink href="https://github.wpilib.org/allwpilib/docs/beta/cpp/index.html" color="primary" shadow align="center" expand outline>C++</ButtonLink>
+
+<ButtonLink href="https://robotpy.readthedocs.io/projects/robotpy/en/stable/" color="primary" shadow align="center" expand outline>Python</ButtonLink>
+
+</Card>
+
+<Card header="info">
+
+<CardHeader>
+
+**Software Tools**
+
+</CardHeader>
+
+Essential tooling such as FIRST Driver Station, Dashboards, roboRIO Imaging Tool, and more.
+
+<CardFooter>
+
+<ButtonLink href="./stubs/software-tools-stub.mdx" color="primary" shadow align="center" expand outline>View articles</ButtonLink>
+
+</CardFooter>
+
+</Card>
+
+<Card header="info">
+
+<CardHeader>
+
+**Example Projects**
+
+</CardHeader>
+
+This section showcases the available example projects that teams can reference in VS Code.
+
+<CardFooter>
+
+<ButtonLink href="./docs/software/examples-tutorials/wpilib-examples.mdx" color="primary" shadow align="center" expand outline>View articles</ButtonLink>
+
+</CardFooter>
+
+</Card>
+
+<Card header="info">
+
+<CardHeader>
+
+**Status Light Quick Reference**
+
+</CardHeader>
+
+Quick reference guide for the status lights on a variety of FRC hardware.
+
+<CardFooter>
+
+<ButtonLink href="./docs/hardware/hardware-basics/status-lights-ref.mdx" color="primary" shadow align="center" expand outline>View article</ButtonLink>
+
+</CardFooter>
+
+</Card>
+
+<Card header="info">
+
+<CardHeader>
+
+**3rd Party libraries**
+
+</CardHeader>
+
+Tutorial on adding 3rd party libraries such as CTRE and REV to your robot project.
+
+<CardFooter>
+
+<ButtonLink href="./docs/software/vscode-overview/3rd-party-libraries.mdx" color="primary" shadow align="center" expand outline>View article</ButtonLink>
+
+</CardFooter>
+
+</Card>
+
+</Grid>

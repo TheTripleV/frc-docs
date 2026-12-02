@@ -1,0 +1,77 @@
+---
+// Furo-like navigation tree built from the toctrees (see src/lib/toctree.mjs).
+import MobileMenuFooter from "virtual:starlight/components/MobileMenuFooter";
+import { buildNav, ancestors } from "../lib/toctree.mjs";
+import { docnameFromId, pageHref } from "../lib/docname";
+import { prChangedDocs } from "../lib/pr-changes.mjs";
+
+const nav = buildNav();
+const here = docnameFromId(Astro.locals.starlightRoute.entry.id);
+const open = new Set(ancestors(nav, here).map((n: any) => n.docname));
+const changed = await prChangedDocs();
+type Node = { title: string; docname?: string; href?: string; children: Node[] };
+---
+
+<nav class="wpilib-nav" aria-label="Main">
+  {changed.length > 0 && (
+    <div class="wpilib-nav__group">
+      <p class="wpilib-nav__caption">PR CHANGED FILES</p>
+      <ul>
+        {changed.map((d: { docname: string; title: string }) => (
+          <li>
+            <a href={pageHref(d.docname)} aria-current={d.docname === here ? "page" : undefined}>
+              {d.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+  {nav.map((group: { caption?: string; items: Node[] }) => (
+    <div class="wpilib-nav__group">
+      {group.caption && <p class="wpilib-nav__caption">{group.caption}</p>}
+      <ul>
+        {group.items.map(function render(n: Node): any {
+          const href = n.docname ? pageHref(n.docname) : n.href;
+          const current = n.docname === here;
+          const link = (
+            <a href={href} aria-current={current ? "page" : undefined} class={n.href ? "external" : undefined}>
+              {n.title}
+            </a>
+          );
+          if (!n.children.length) return <li>{link}</li>;
+          return (
+            <li class="has-children">
+              <details open={current || open.has(n.docname)}>
+                <summary>
+                  {link}
+                  <span class="toggle" aria-hidden="true" />
+                </summary>
+                <ul>{n.children.map(render)}</ul>
+              </details>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))}
+</nav>
+
+<div class="md:sl-hidden">
+  <MobileMenuFooter />
+</div>
+
+<script>
+  // Keep the current page visible in the sidebar; clicking the arrow toggles, clicking the title navigates.
+  document
+    .querySelectorAll(".wpilib-nav summary a")
+    .forEach((a) => a.addEventListener("click", (e) => e.stopPropagation()));
+  document.querySelectorAll<HTMLElement>(".wpilib-nav summary").forEach((s) =>
+    s.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest("a")) return;
+    }),
+  );
+  const cur = document.querySelector<HTMLElement>('.wpilib-nav [aria-current="page"]');
+  const pane = cur?.closest<HTMLElement>(".sidebar-pane");
+  if (cur && pane) pane.scrollTop = cur.offsetTop - pane.clientHeight / 3;
+</script>

@@ -1,0 +1,19 @@
+---
+// Language tabs for code (was sphinx-design's tab-set-code):
+//
+//   <CodeTabs>
+//   ```java
+//   ...
+//   ```
+//   <RemoteCode lang="c++" src="https://github.com/wpilibsuite/allwpilib/raw/<tag>/..." lines="10-20" />
+//   </CodeTabs>
+//
+// At build time remarkCodeTabs (src/plugins/remark-wpilib.mjs) turns every child into a
+// <TabItem label="Java" sync="tabcode-java">, so the choice of language syncs across the site.
+// This component is only a fallback in case the plugin did not run.
+import Tabs from "./Tabs.astro";
+---
+
+<Tabs>
+  <slot />
+</Tabs>

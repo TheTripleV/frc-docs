@@ -1,0 +1,50 @@
+---
+import Default from "@astrojs/starlight/components/Header.astro";
+---
+
+<div class="wpilib-header">
+  <Default />
+  <ul class="wpilib-header__links sl-hidden lg:sl-flex print:hidden">
+    <li>
+      <a href="https://www.firstinspires.org/resources/library/frc/season-materials?view=calendar">FRC Game Manual</a>
+    </li>
+    <li>
+      <a href="https://frc-qa.firstinspires.org/">FRC Game Q&amp;A</a>
+    </li>
+    <li>
+      <a class="wpilib-present" href="?present" title="Presentation mode" aria-label="Presentation mode">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          width="20"
+          height="20"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605"
+          ></path>
+        </svg>
+      </a>
+    </li>
+  </ul>
+</div>
+
+<script is:inline>
+  // ?present: hide navigation chrome and enlarge the article for presenting on a projector.
+  if (new URLSearchParams(location.search).has("present")) document.documentElement.dataset.present = "";
+  // April 1st
+  if (new Date().getMonth() == 3 && new Date().getDate() == 1) {
+    addEventListener("DOMContentLoaded", () =>
+      document
+        .querySelector(".wpilib-header__links")
+        ?.insertAdjacentHTML(
+          "afterbegin",
+          '<li><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Water Game</a></li>',
+        ),
+    );
+  }
+</script>

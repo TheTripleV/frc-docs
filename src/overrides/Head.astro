@@ -1,0 +1,42 @@
+---
+// Default Starlight <head> plus: hreflang alternates for every translation (was _extensions/localization),
+// a description taken from the first paragraph when the page has none (was sphinxext-opengraph).
+import Default from "@astrojs/starlight/components/Head.astro";
+import { languages, language, siteUrl } from "../lib/site.mjs";
+
+const route = Astro.locals.starlightRoute;
+const path = Astro.url.pathname.replace(/^\/[^/]+\/stable\//, "");
+const slug = (l: string) => l.replace("_", "-").toLowerCase();
+const alternates = Object.keys(languages).map((l) => ({
+  hreflang: languages[l as keyof typeof languages].lang,
+  href: `${siteUrl}/${slug(l)}/stable/${path}`,
+}));
+let description: string | undefined;
+if (!route.entry.data.description && route.entry.body) {
+  const para = route.entry.body
+    .replace(/^---[\s\S]*?---/, "")
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .find((p) => /^[A-Za-z*_`[]/.test(p) && !p.startsWith("import ") && !p.startsWith("<"));
+  if (para)
+    description = para
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/<[^>]+>/g, "")
+      .replace(/[*_`\\]/g, "")
+      .replace(/\s+/g, " ")
+      .slice(0, 200);
+}
+---
+
+<Default />
+{description && (
+  <>
+    <meta name="description" content={description} />
+    <meta property="og:description" content={description} />
+  </>
+)}
+{alternates.map((a) => (
+  <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+))}
+<link rel="alternate" hreflang="x-default" href={`${siteUrl}/en/stable/${path}`} />
+{language === "he" && <meta name="wpilib-rtl" content="true" />}

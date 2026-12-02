@@ -1,0 +1,27 @@
+---
+// Admonitions: written in MDX as `:::note`, `:::warning[Custom title]`, ... (all Sphinx types).
+import { Icon } from "@astrojs/starlight/components";
+import labels from "../lib/admonition-labels.json";
+import { language } from "../lib/site.mjs";
+import { ADMONITIONS } from "../plugins/remark-wpilib.mjs";
+
+interface Props {
+  type: keyof typeof ADMONITIONS;
+  title?: string;
+}
+const { type, title } = Astro.props;
+const variant = ADMONITIONS[type] ?? "note";
+const l = (labels as Record<string, Record<string, string>>)[language] ?? labels.en;
+const heading = title ?? l[type] ?? labels.en[type as keyof typeof labels.en] ?? type;
+const icons = { note: "information", tip: "rocket", caution: "warning", danger: "error" } as const;
+---
+
+<aside aria-label={heading} class={`starlight-aside starlight-aside--${variant} admonition admonition-${type}`}>
+  <p class="starlight-aside__title" aria-hidden="true">
+    <Icon name={icons[variant as keyof typeof icons]} class="starlight-aside__icon" />
+    {heading}
+  </p>
+  <div class="starlight-aside__content">
+    <slot />
+  </div>
+</aside>

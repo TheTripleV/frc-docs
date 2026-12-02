@@ -1,0 +1,34 @@
+---
+// Code included from a remote URL at build time (was `.. rli::` / remoteliteralinclude).
+// Usage: <RemoteCode src="https://github.com/.../raw/v2027.0.0/.../Robot.java" lang="java" lines="10-20" linenoMatch />
+import { Code } from "@astrojs/starlight/components";
+import { fetchText, selectCode, parseLines } from "../lib/remote.mjs";
+
+interface Props {
+  src: string;
+  lang?: string;
+  lines?: string;
+  linenos?: boolean;
+  linenoMatch?: boolean;
+  linenoStart?: number;
+  emphasizeLines?: string;
+  title?: string;
+  dedent?: number;
+  tabWidth?: number;
+  startAfter?: string;
+  endBefore?: string;
+  startAt?: string;
+  endAt?: string;
+  prepend?: string;
+  append?: string;
+}
+const p = Astro.props;
+const text = await fetchText(p.src);
+const { code, startLine } = selectCode(text, p);
+const lang = (p.lang ?? "text").replace(/^c\+\+$/, "cpp");
+const showLineNumbers = !!(p.linenos || p.linenoMatch || p.linenoStart);
+const start = p.linenoMatch ? startLine : (p.linenoStart ?? 1);
+const mark = p.emphasizeLines ? parseLines(p.emphasizeLines, code.split("\n").length) : undefined;
+---
+
+<Code code={code} lang={lang} title={p.title} mark={mark} showLineNumbers={showLineNumbers} startLineNumber={start} />

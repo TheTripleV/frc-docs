@@ -1,0 +1,11 @@
+---
+interface Props {
+  header?: "primary" | "secondary" | "success" | "info" | "warning" | "danger" | string;
+  title?: string;
+}
+const { header } = Astro.props;
+---
+
+<div class={`wpilib-card ${header ? `wpilib-card--${header}` : ""}`}>
+  <slot />
+</div>

@@ -1,0 +1,75 @@
+---
+// Top translators for a locale, read from the "# Translators:" header of the .po files
+// in the translations repository (was sphinxext-toptranslators).
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { isPrBuild } from "../lib/site.mjs";
+
+interface Props {
+  repo: string;
+  locale: string;
+  limit?: number;
+  order?: string;
+  hideContributions?: boolean;
+}
+const { repo, locale, limit = 10, order = "alphabetical", hideContributions } = Astro.props;
+
+function checkout(repo: string): string | null {
+  const dir = path.resolve(".cache/git", repo.replace("/", "__"));
+  try {
+    if (fs.existsSync(path.join(dir, ".git"))) {
+      if (Date.now() - fs.statSync(path.join(dir, ".git", "HEAD")).mtimeMs > 24 * 3600e3) {
+        execFileSync("git", ["-C", dir, "pull", "--depth", "1", "-q"], { stdio: "ignore" });
+        fs.utimesSync(path.join(dir, ".git", "HEAD"), new Date(), new Date());
+      }
+    } else {
+      fs.mkdirSync(path.dirname(dir), { recursive: true });
+      execFileSync("git", ["clone", "-q", "--depth", "1", `https://github.com/${repo}.git`, dir], { stdio: "ignore" });
+    }
+    return dir;
+  } catch (e) {
+    console.warn(`[wpilib-docs] TopTranslators: cannot clone ${repo}: ${e}`);
+    return fs.existsSync(dir) ? dir : null;
+  }
+}
+
+const strip = (s: string) => s.normalize("NFD").replace(/\p{Mn}/gu, "");
+const counts = new Map<string, number>();
+const dir = isPrBuild ? null : checkout(repo);
+if (dir) {
+  const walk = (d: string): string[] =>
+    fs
+      .readdirSync(d, { withFileTypes: true })
+      .flatMap((e) =>
+        e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith(".po") ? [path.join(d, e.name)] : [],
+      );
+  const locDir = path.join(dir, "locale", locale);
+  for (const file of fs.existsSync(locDir) ? walk(locDir) : []) {
+    const names = new Set<string>();
+    let found = false;
+    for (const line of fs.readFileSync(file, "utf8").split("\n")) {
+      if (!found) {
+        if (line.includes("# Translators:")) found = true;
+        continue;
+      }
+      const l = line.replace(/^[#\s]+|[\s\r]+$/g, "");
+      if (!l) break;
+      const m = l.match(/(.*?)(,| <).*/);
+      if (m) names.add(m[1].replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\B\w/g, (c) => c.toLowerCase()));
+    }
+    for (const n of names) counts.set(n, (counts.get(n) ?? 0) + 1);
+  }
+}
+let top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, limit);
+if (order.toLowerCase().includes("alphabetical")) top.sort((a, b) => strip(a[0]).localeCompare(strip(b[0])));
+---
+
+<ul class="wpilib-translators">
+  {top.map(([name, n]) => (
+    <li>
+      {name}
+      {!hideContributions && ` - ${n} ${n === 1 ? "contribution" : "contributions"}`}
+    </li>
+  ))}
+</ul>

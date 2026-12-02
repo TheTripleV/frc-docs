@@ -6,56 +6,64 @@ env:
   GITHUB_TOKEN: ${{ github.token }}
 
 jobs:
-  build-pdf:
-    runs-on: ubuntu-24.04
-    steps:
-    - uses: actions/checkout@v6
-      with:
-        fetch-depth: 0
-    - uses: actions/setup-python@v6
-      with:
-        python-version: "3.13"
-    - name: Install uv
-      uses: astral-sh/setup-uv@v8.1.0
-    - name: Install LaTeX
-      run: |
-        sudo apt-get -y update
-        sudo apt-get install -y texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra latexmk texlive-lang-greek texlive-luatex texlive-xetex texlive-fonts-extra dvipng librsvg2-bin
-    - name: Build PDF
-      run: |
-        uv run make latexpdf
-    - name: Archive PDF
-      uses: actions/upload-artifact@v7
-      with:
-        name: wpilib-docs-pdf
-        path: build/latex/wpilib.pdf
-        if-no-files-found: error
-        
   build-html:
     runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v6
       with:
         fetch-depth: 0
-    - uses: actions/setup-python@v6
+    - uses: actions/setup-node@v6
       with:
-        python-version: "3.13"
-    - name: Install uv
-      uses: astral-sh/setup-uv@v8.1.0
-    - name: Install librsvg2
-      run: |
-        sudo apt-get -y update
-        sudo apt-get install -y librsvg2-bin
-    - name: Build HTML
-      run: |
-        uv run make html
+        node-version: 22
+        cache: npm
+    - name: Install dependencies
+      run: npm ci
+    - name: Cache remote code and inventories
+      uses: actions/cache@v4
+      with:
+        path: .cache
+        key: docs-cache-${{ hashFiles('src/content/docs/**/*.mdx') }}
+        restore-keys: docs-cache-
+    - name: Build HTML (broken links are errors)
+      run: npm run build
+      env:
+        STRICT_LINKS: "1"
+    - name: Build htmlzip
+      run: node scripts/htmlzip.mjs dist dist-zip/wpilib-docs.zip
     - name: Archive HTML
       uses: actions/upload-artifact@v7
       with:
         name: wpilib-docs-html
-        path: build/html/
+        path: dist/
         if-no-files-found: error
-        
+    - name: Archive htmlzip
+      uses: actions/upload-artifact@v7
+      with:
+        name: wpilib-docs-htmlzip
+        path: dist-zip/wpilib-docs.zip
+        if-no-files-found: error
+
+  build-pdf:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
+    - uses: actions/setup-node@v6
+      with:
+        node-version: 22
+        cache: npm
+    - name: Install dependencies
+      run: npm ci && npx playwright install --with-deps chromium
+    - name: Build PDF
+      run: npm run pdf -- dist-pdf/wpilib.pdf
+    - name: Archive PDF
+      uses: actions/upload-artifact@v7
+      with:
+        name: wpilib-docs-pdf
+        path: dist-pdf/wpilib.pdf
+        if-no-files-found: error
+
   build-html-translation:
     runs-on: ubuntu-24.04
     steps:
@@ -69,83 +77,41 @@ jobs:
       with:
         path: wpilib-docs
         fetch-depth: 0
-    - uses: actions/setup-python@v6
+    - uses: actions/setup-node@v6
       with:
-        python-version: "3.13"
-    - name: Install uv
-      uses: astral-sh/setup-uv@v8.1.0
-    - name: Install librsvg2
+        node-version: 22
+        cache: npm
+        cache-dependency-path: wpilib-docs/package-lock.json
+    - name: Build HTML (Spanish)
       run: |
-        sudo apt-get -y update
-        sudo apt-get install -y librsvg2-bin
-    - name: Build HTML
-      run: |
-        uv run --project wpilib-docs sphinx-build -D language=es -b html . _build/html
+        npm ci --prefix wpilib-docs
+        node wpilib-docs/scripts/i18n/build-lang.mjs es --locale locale --out _build/html
 
-  #link-check-diff:
-  #  # This job is sourced from https://github.com/aiven/devportal/blob/main/.github/workflows/linkcheck-changed-files.yaml
-  #  # It is CC 4.0 I licensed: https://creativecommons.org/licenses/by/4.0/
-  #  # Changes have been made.
-  #  runs-on: ubuntu-24.04
-  #  steps:
-  #    - uses: actions/checkout@v6
-  #      with:
-  #        fetch-depth: 0
-  #    - name: Get changed files
-  #      id: changed-files
-  #      uses: tj-actions/changed-files@v41
-  #    - uses: actions/setup-python@v6
-  #      with:
-  #        python-version: "3.13"
-  #    - name: Install Dependencies
-  #      run: pip install -r source/requirements.txt
-  #    - name: Run linkcheck on .rst files
-  #      run: |
-  #        for file in ${{ steps.changed-files.outputs.all_changed_files }}; do
-  #          if [ "${file: -4}" == ".rst" ]
-  #            then
-  #              var="$var $file"
-  #          fi
-  #        done
-  #        if [ -z "$var" ]
-  #        then
-  #              echo "No *.rst changed files to check."
-  #        else
-  #              make BUILDER_ARGS="$var" linkcheck
-  #        fi
-        
   check-linting:
     runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v6
-    - uses: actions/setup-python@v6
+    - uses: actions/setup-node@v6
       with:
-        python-version: "3.13"
-    - name: Install uv
-      uses: astral-sh/setup-uv@v8.1.0
-    - name: Install Dependencies
-      run: |
-        uv sync
+        node-version: 22
+        cache: npm
+    - name: Install dependencies
+      run: npm ci
     - name: Check Lint
-      run: |
-        uv run make lint
-        
+      run: npm run lint
+    - name: Check translation templates can be extracted
+      run: npm run i18n:extract -- /tmp/pot
+
   check-image-size:
     runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v6
-    - uses: actions/setup-python@v6
+    - uses: actions/setup-node@v6
       with:
-        python-version: "3.13"
-    - name: Install uv
-      uses: astral-sh/setup-uv@v8.1.0
-    - name: Install Dependencies
-      run: |
-        uv sync
+        node-version: 22
     - name: Check Image Size
-      run: |
-        uv run make sizecheck
-        
+      run: npm run sizecheck
+
   check-spelling:
     runs-on: ubuntu-24.04
     steps:
@@ -156,62 +122,48 @@ jobs:
           locale: "US"
           reporter: "github-check"
           fail_level: "error"
-          exclude: | 
+          exclude: |
             **/*.svg
-          
+            **/package-lock.json
+
   check-redirects:
     runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v6
-    - name: Checkout main
-      run: |
-        git fetch origin main --depth=1
-    - uses: actions/setup-python@v6
       with:
-        python-version: "3.13"
-    - name: Install uv
-      uses: astral-sh/setup-uv@v8.1.0
-    - name: Install Dependencies
-      run: |
-        uv sync
+        fetch-depth: 0
+    - uses: actions/setup-node@v6
+      with:
+        node-version: 22
     - name: Check redirects
       run: |
-        uv run make rediraffecheckdiff
+        git fetch origin main
+        node scripts/check-redirects.mjs origin/main
     - name: Check redirects format
       run: |
-        [[ $(grep -v '^#' source/redirects.txt) == $(git show origin/main:source/redirects.txt | grep -v '^#')* ]] || { echo "Error: redirects.txt can only be appended to. Lines cannot be modified or deleted."; exit 1; }
-        
+        # redirects.txt can only be appended to (it lived in source/ before the MDX migration)
+        old=$(git show origin/main:src/redirects.txt 2>/dev/null || git show origin/main:source/redirects.txt)
+        [[ $(grep -v '^#' src/redirects.txt) == $(echo "$old" | grep -v '^#')* ]] || { echo "Error: redirects.txt can only be appended to. Lines cannot be modified or deleted."; exit 1; }
+
   check-formatting:
     runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v6
-    - uses: actions/setup-python@v6
+    - uses: actions/setup-node@v6
       with:
-        python-version: "3.13"
-    - name: Install uv
-      uses: astral-sh/setup-uv@v8.1.0
+        node-version: 22
+        cache: npm
+    - name: Install dependencies
+      run: npm ci
     - name: Format
-      run: |
-        uv run black --check .
-        
+      run: npm run format:check
+
   check-dependencies:
     runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v6
-    - uses: actions/setup-python@v6
+    - uses: actions/setup-node@v6
       with:
-        python-version: "3.13"
-    - name: Install uv
-      uses: astral-sh/setup-uv@v8.1.0
+        node-version: 22
     - name: Check lockfile
-      run: |
-        uv lock --check
-    - name: Export requirements
-      run: |
-        uv export --frozen --no-dev --no-editable -o source/requirements.txt
-    - name: Check for changes
-      run: |
-        if ! git diff --exit-code source/requirements.txt; then
-          echo "Error: source/requirements.txt is out of date. Please run 'uv export --frozen --no-dev --no-editable -o source/requirements.txt' and commit the changes."
-          exit 1
-        fi
+      run: npm ci --dry-run --ignore-scripts

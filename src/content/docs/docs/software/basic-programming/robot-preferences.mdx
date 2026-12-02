@@ -1,0 +1,103 @@
+---
+title: "Setting Robot Preferences"
+---
+
+The Robot Preferences ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.core/org/wpilib/preferences/Preferences.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1_preferences.html)) class is used to store values in the flash memory on the roboRIO. The values might be for remembering preferences on the robot such as calibration settings for potentiometers, PID values, setpoints, etc. that you would like to change without having to rebuild the program. The values can be viewed on SmartDashboard or Shuffleboard and read and written by the robot program.
+
+This example shows how to utilize Preferences to change the setpoint of a PID controller and the P constant. The code examples are adapted from the Arm Simulation example ([Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/armsimulation/Robot.java), [C++](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/ArmSimulation/cpp/Robot.cpp)). You can run the Arm Simulation example in the Robot Simulator to see how to use the preference class and interact with it using the dashboards without needing a robot.
+
+## Initializing Preferences
+
+<Tabs>
+
+<TabItem label="Java" sync="Java">
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibjExamples/src/main/java/org/wpilib/examples/armsimulation/Constants.java" lang="java" lines="15-20" />
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibjExamples/src/main/java/org/wpilib/examples/armsimulation/subsystems/Arm.java" lang="java" lines="27-29, 73-74, 80-83" />
+
+</TabItem>
+
+<TabItem label="C++" sync="C++">
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibcExamples/src/main/cpp/examples/ArmSimulation/include/Constants.hpp" lang="c++" lines="30-34" />
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibcExamples/src/main/cpp/examples/ArmSimulation/cpp/subsystems/Arm.cpp" lang="c++" lines="11, 17-21" />
+
+</TabItem>
+
+<TabItem label="Python" sync="Python">
+
+<RemoteCode src="https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/ArmSimulation/constants.py" lang="python" lines="18-23" />
+
+<RemoteCode src="https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/ArmSimulation/subsystems/arm.py" lang="python" lines="18-20,69-73" />
+
+</TabItem>
+
+</Tabs>
+
+Preferences are stored using a name, the key. It's helpful to store the key in a constant, like `kArmPositionKey` and `kArmPKey` in the code above to avoid typing it multiple times and avoid typos. We also declare variables, `kArmKp` and `armPositionDeg` to hold the data retrieved from preferences.
+
+In `Arm` constructor, each key is checked to see if it already exists in the Preferences database. The `containsKey` method takes one parameter, the key to check if data for that key already exists in the preferences database. If it doesn't exist, a default value is written. The `setDouble` method takes two parameters, the key to write and the data to write. There are similar methods for other data types like booleans, ints, and strings.
+
+If using the Command Framework, this type of code could be placed in the constructor of a Subsystem or Command.
+
+## Reading Preferences
+
+<Tabs>
+
+<TabItem label="Java" sync="Java">
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibjExamples/src/main/java/org/wpilib/examples/armsimulation/subsystems/Arm.java" lang="java" lines="105-112" />
+
+</TabItem>
+
+<TabItem label="C++" sync="C++">
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/ArmSimulation/cpp/subsystems/Arm.cpp" lang="c++" lines="3-51" />
+
+</TabItem>
+
+<TabItem label="Python" sync="Python">
+
+<RemoteCode src="https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/ArmSimulation/subsystems/arm.py" lang="python" lines="97-104" />
+
+</TabItem>
+
+</Tabs>
+
+Reading a preference is easy. The `getDouble` method takes two parameters, the key to read, and a default value to use in case the preference doesn't exist. There are similar methods for other data types like booleans, ints, and strings.
+
+Depending on the data that is stored in preferences, you can use it when you read it, such as the proportional constant above. Or you can store it in a variable and use it later, such as the setpoint, which is used in `teleopPeriodic` below.
+
+<Tabs>
+
+<TabItem label="Java" sync="Java">
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/armsimulation/Robot.java" lang="java" lines="28-37" />
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/armsimulation/subsystems/Arm.java" lang="java" lines="115-120" />
+
+</TabItem>
+
+<TabItem label="C++" sync="C++">
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/ArmSimulation/cpp/Robot.cpp" lang="c++" lines="15-24" />
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/ArmSimulation/cpp/subsystems/Arm.cpp" lang="c++" lines="53-59" />
+
+</TabItem>
+
+<TabItem label="Python" sync="Python">
+
+<RemoteCode src="https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/ArmSimulation/robot.py" lang="python" lines="28-34" />
+
+<RemoteCode src="https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/ArmSimulation/subsystems/arm.py" lang="python" lines="106-111" />
+
+</TabItem>
+
+</Tabs>
+
+:::todo
+add information about using preferences in other dashboards
+:::

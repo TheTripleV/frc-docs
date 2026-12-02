@@ -1,0 +1,88 @@
+---
+// All pages in toctree order on one page, printed to PDF by scripts/pdf.mjs
+// (replaces the Sphinx LaTeX/PDF build). Only generated when BUILD_PRINT=1.
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { getCollection, render } from "astro:content";
+import { buildNav, flatNav } from "../lib/toctree.mjs";
+import { project, version, copyright } from "../lib/site.mjs";
+
+export function getStaticPaths() {
+  return process.env.BUILD_PRINT === "1" ? [{ params: { print: "print" } }] : [];
+}
+
+const entries = new Map((await getCollection("docs")).map((e) => [e.id, e]));
+const pages = flatNav(buildNav()).filter((n: any) => entries.has(n.docname));
+const rendered = await Promise.all(
+  pages.map(async (n: any) => ({ n, entry: entries.get(n.docname)!, ...(await render(entries.get(n.docname)!)) })),
+);
+const nav = buildNav();
+---
+
+<StarlightPage
+  frontmatter={{
+    title: project,
+    template: "splash",
+    pagefind: false,
+    head: [{ tag: "meta", attrs: { name: "robots", content: "noindex" } }],
+  }}
+>
+  <div class="print-cover">
+    <p class="print-version">{version}</p>
+    <p>{copyright}</p>
+  </div>
+  <nav class="print-toc">
+    {nav.map((g: any) => (
+      <section>
+        {g.caption && <h2>{g.caption}</h2>}
+        <ul>
+          {g.items.map(function item(n: any): any {
+            return (
+              <li>
+                {n.docname ? <a href={`#doc-${n.docname}`}>{n.title}</a> : n.title}
+                {n.children.length > 0 && <ul>{n.children.map(item)}</ul>}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </nav>
+  {rendered.map(({ n, entry, Content }) => (
+    <article class="print-page" id={`doc-${n.docname}`} data-docname={n.docname}>
+      <h1>{entry.data.title}</h1>
+      <Content />
+    </article>
+  ))}
+</StarlightPage>
+
+<style is:global>
+  .print-cover {
+    min-height: 60vh;
+  }
+  .print-version {
+    font-size: 2rem;
+  }
+  .print-toc,
+  .print-page {
+    break-before: page;
+  }
+  .print-toc ul {
+    list-style: none;
+  }
+  @media print {
+    .sl-markdown-content pre,
+    .expressive-code {
+      white-space: pre-wrap !important;
+      word-break: break-all;
+    }
+    .expressive-code .frame pre {
+      overflow: visible !important;
+    }
+    .expressive-code .copy {
+      display: none !important;
+    }
+    a {
+      color: inherit;
+    }
+  }
+</style>

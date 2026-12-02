@@ -1,0 +1,67 @@
+---
+// An image with Sphinx-style sizing options (was `.. image::` with :width: etc.).
+// Plain images should simply use Markdown: ![alt](./images/foo.png)
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata | string;
+  alt?: string;
+  width?: number | string;
+  height?: number | string;
+  scale?: number | string;
+  align?: "left" | "center" | "right";
+  href?: string;
+  class?: string;
+}
+const { src, alt = "", width, height, scale, align, href, class: cls } = Astro.props;
+const meta = typeof src === "object" ? src : undefined;
+const style: string[] = [];
+let w: number | undefined;
+const px = (v: unknown) => (typeof v === "number" ? v : /^\d+(px)?$/.test(String(v)) ? parseInt(String(v)) : undefined);
+if (width != null) {
+  w = px(width);
+  if (w == null) style.push(`width:${width}`);
+}
+if (height != null && px(height) == null) style.push(`height:${height}`);
+if (scale != null && meta) w = Math.round((meta.width * Number(scale)) / 100);
+// never upscale
+if (w && meta && w > meta.width) w = meta.width;
+const isSvg = meta?.format === "svg" || (typeof src === "string" && src.endsWith(".svg"));
+const classes = ["wpilib-img", align && `align-${align}`, cls].filter(Boolean).join(" ");
+---
+
+{href ? (
+  <a href={href} class="wpilib-img-link">
+    {meta && !isSvg ? (
+      <Image
+        src={meta}
+        alt={alt}
+        width={w}
+        class={classes}
+        style={style.join(";")}
+        densities={w ? [1, 2] : undefined}
+      />
+    ) : (
+      <img
+        src={meta ? meta.src : (src as string)}
+        alt={alt}
+        width={w}
+        class={classes}
+        style={style.join(";")}
+        loading="lazy"
+      />
+    )}
+  </a>
+) : meta && !isSvg ? (
+  <Image src={meta} alt={alt} width={w} class={classes} style={style.join(";")} densities={w ? [1, 2] : undefined} />
+) : (
+  <img
+    src={meta ? meta.src : (src as string)}
+    alt={alt}
+    width={w}
+    class={classes}
+    style={style.join(";")}
+    loading="lazy"
+  />
+)}

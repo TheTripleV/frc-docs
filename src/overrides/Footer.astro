@@ -1,0 +1,11 @@
+---
+import Default from "@astrojs/starlight/components/Footer.astro";
+import { copyright } from "../lib/site.mjs";
+---
+
+<Default />
+<p class="wpilib-copyright">© Copyright {copyright}.</p>
+
+<script>
+  import "../scripts/site.ts";
+</script>

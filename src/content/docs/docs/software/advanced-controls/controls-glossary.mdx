@@ -1,0 +1,446 @@
+---
+title: "Controls Glossary"
+---
+
+<dl class="glossary">
+
+<dt id="term-bang-bang-control">bang-bang control</dt>
+
+<dd>
+
+A very simple, no-tuning-required closed-loop control technique. It simply "turns on" the [control effort](term:control-effort) when the [process variable](term:process-variable) is too small, and "turns off" the control effort when the process variable is too big. It works well in some cases, but not all. See ["Bang-bang" control](https://en.wikipedia.org/wiki/Bang%E2%80%93bang_control) on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-Cartesian-coordinate-system">Cartesian coordinate system</dt>
+
+<dd>
+
+A set of points in space where each point is described by a set of numbers, indicating its *coordinates* within that space. These coordinates are an expression of the [orthogonal](term:orthogonal) distance of each point from a set of fixed, orthogonal axes (IE, a "rectangular" system). 2-dimension and 3-dimension spaces are most common in FRC® & FTC® (and likely what was learned in algebra 1), but any number of dimensions is theoretically possible. See [Cartesian coordinate system](https://en.wikipedia.org/wiki/Cartesian_coordinate_system) on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-churning-losses">churning losses</dt>
+
+<dd>
+
+Complex friction-like forces arising from the fact that when gears and bearings rotate, they must displace liquid lubricant. This reduces the efficiency of rotating mechanisms.
+
+</dd>
+
+<dt id="term-control-signal">control signal</dt>
+
+<dd>
+
+The driving signal sent to a [plant](term:plant) by a [controller](term:controller), usually quantified as a voltage.
+
+</dd>
+
+<dt id="term-control-effort">control effort</dt>
+
+<dd>
+
+[Control signal](term:control-signal)
+
+</dd>
+
+<dt id="term-control-law">control law</dt>
+
+<dd>
+
+A mathematical formula that generates [inputs](term:input) to drive a [system](term:system) to a desired [state](term:state), given the current [state](term:state). A common example is the control law $\mathbf{u} = \mathbf{K(r - x)}$
+
+</dd>
+
+<dt id="term-controller">controller</dt>
+
+<dd>
+
+Used in position or negative feedback with a [plant](term:plant) to bring about a desired [system state](term:state) by driving the difference between a [reference](term:reference) signal and the [output](term:output) to zero.
+
+</dd>
+
+<dt id="term-convolution">convolution</dt>
+
+<dd>
+
+A mathematical operation that calculates a weighted moving average of one function, with the weights assigned by a second function. A common way to "filter" sensor input is to apply a *convolution* to it, using a carefully-chosen filtering function. See [convolution](https://en.wikipedia.org/wiki/Convolution) on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-counter-electromotive-force">counter-electromotive force</dt>
+
+<dd>
+
+A [voltage](term:voltage) generated in a spinning motor. The voltage is a result of the fact that it has a coil of wire rotating near a magnet. See [Counter-electromotive_force](https://en.wikipedia.org/wiki/Counter-electromotive_force) on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-current">current</dt>
+
+<dd>
+
+The flow of electrons through a conductor. Current is described with a unit of "Amps" (or simply "A"), and is measured at a single point in a circuit. One amp is equal to $6241509074000000000$ electrons moving past the measurement point in one second.
+
+</dd>
+
+<dt id="term-dynamics">dynamics</dt>
+
+<dd>
+
+A branch of physics concerned with the motion of bodies under the action of forces. In modern control, systems evolve according to their dynamics.
+
+</dd>
+
+<dt id="term-derivative">derivative</dt>
+
+<dd>
+
+A mathematical operation which evaluates the "rate-of-change" of a function at a given point. See [derivative](https://en.wikipedia.org/wiki/Derivative) on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-error">error</dt>
+
+<dd>
+
+[Reference](term:reference) minus an [output](term:output) or [state](term:state).
+
+</dd>
+
+<dt id="term-exponential-search">exponential search</dt>
+
+<dd>
+
+An iterative process of finding a specific value within a wide search range by applying a multiplicative factor to the search value. See [exponential search](https://en.wikipedia.org/wiki/Exponential_search) on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-exponential-smoothing">exponential smoothing</dt>
+
+<dd>
+
+A very common way to implement a simple low-pass filter, using an exponential window function in a [convolution](term:convolution) with an input signal. The convolution operation simplifies down to a very simple set of math operations on the current input and previous output. See [exponential smoothing](https://en.wikipedia.org/wiki/Exponential_smoothing) on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-gain">gain</dt>
+
+<dd>
+
+A scalar value that relates the magnitude of an input signal to the magnitude of an output signal. For example, `gain` in `output = gain * input`. A gain greater than one would amplify an input signal, while a gain less than one would dampen an input signal. A negative gain would negate the input signal.
+
+</dd>
+
+<dt id="term-Gaussian-distribution">Gaussian distribution</dt>
+
+<dd>
+
+A special mathematical function that describes distributions of averages. The graph of a Gaussian function is a "bell curve" shape. This function is described by its mean (the location of the "peak" of the bell curve) and variance (a measure of how "spread out" the bell curve is). See [Gaussian distribution](https://en.wikipedia.org/wiki/Gaussian_function)  on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-gradient">gradient</dt>
+
+<dd>
+
+The [derivative](term:derivative), but applied to a function with multiple inputs. As a result, the output is both the magnitude of the rate of change, and the vector direction along which it occurs.
+
+</dd>
+
+<dt id="term-hidden-state">hidden state</dt>
+
+<dd>
+
+A [state](term:state) that cannot be directly measured, but whose [dynamics](term:dynamics) can be related to other states.
+
+</dd>
+
+<dt id="term-input">input</dt>
+
+<dd>
+
+<dl>
+
+<dt>An input to the [plant](term:plant) (hence the name) that can be used to change the [plant's](term:plant) [state](term:state).</dt>
+
+<dd>
+
+- Ex. A flywheel will have 1 input: the voltage of the motor driving it.
+- Ex. A drivetrain might have 2 inputs: the voltages of the left and right motors.
+
+</dd>
+
+</dl>
+
+Inputs are often represented by the variable $\mathbf{u}$, a column vector with one entry per [input](term:input) to the [system](term:system).
+
+</dd>
+
+<dt id="term-least-squares-regression">least-squares regression</dt>
+
+<dd>
+
+A curve-fitting technique which picks a curve to minimize the *square* of the error between the fitted curve and the actual measured data. See [ordinary least-squares regression](https://en.wikipedia.org/wiki/Linear_regression) on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-LQR">LQR</dt>
+
+<dd>
+
+Linear-Quadratic Regulator - A feedback control scheme which seeks to operate a system in a "most optimal" or "lowest cost" manner, in the sense of minimizing the square of some "cost function" that represents a combination of system error and control effort. This requires an accurate mathematical model of the system being controlled, and a function describing the "cost" of any given system state. See [LQR](https://en.wikipedia.org/wiki/Linear%E2%80%93quadratic_regulator) on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-measurement">measurement</dt>
+
+<dd>
+
+Measurements are [outputs](term:output) that are measured from a [plant](term:plant), or physical system, using sensors.
+
+</dd>
+
+<dt id="term-model">model</dt>
+
+<dd>
+
+A set of mathematical equations that reflects some aspect of a physical [system](term:system)'s behavior.
+
+</dd>
+
+<dt id="term-observer">observer</dt>
+
+<dd>
+
+In control theory, a system that provides an estimate of the internal [state](term:state) of a given real [system](term:system) from measurements of the [input](term:input) and [output](term:output) of the real [system](term:system). WPILib includes a Kalman Filter class for observing linear systems, and ExtendedKalmanFilter and UnscentedKalmanFilter classes for nonlinear systems.
+
+</dd>
+
+<dt id="term-orthogonal">orthogonal</dt>
+
+<dd>
+
+Having the property of being independent, or lacking mutual influence. For example, two lines are orthogonal if moving any number of units along one line causes zero displacement along the other line. In a [cartesian coordinate system](term:Cartesian-coordinate-system), orthogonal lines are often said to have 90-degree angles between each other.
+
+</dd>
+
+<dt id="term-output">output</dt>
+
+<dd>
+
+<dl>
+
+<dt>Measurements from sensors. There can be more measurements than states. These outputs are used in the "correct" step of Kalman Filters.</dt>
+
+<dd>
+
+- Ex. A flywheel might have 1 [output](term:output) from an encoder that measures its velocity.
+- Ex. A drivetrain might use solvePNP and V-SLAM to find its x/y/heading position on the field. It's fine that there are 6 measurements (solvePNP x/y/heading and V-SLAM x/y/heading) and 3 states (robot x/y/heading).
+
+</dd>
+
+</dl>
+
+Outputs of a [system](term:system) are often represented using the variable $\mathbf{y}$, a column vector with one entry per [output](term:output) (or thing we can measure). For example, if our [system](term:system) had states for velocity and acceleration but our sensor could only measure velocity, our [output](term:output) vector would only include the [system](term:system)'s velocity.
+
+</dd>
+
+<dt id="term-phase-portrait">phase portrait</dt>
+
+<dd>
+
+A graph of a function's value and its [derivative](term:derivative) as they change in time, given some initial starting conditions. They are useful for analyzing system behavior (stable/unstable operating points, limit cycles, etc.) given a certain set of parameters or starting conditions. See [phase portrait](https://en.wikipedia.org/wiki/Phase_portrait) on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-PID">PID</dt>
+
+<dd>
+
+Proportional-Integral-Derivative - A feedback controller which calculates a [control signal](term:control-signal) from a weighted sum of the [error](term:error), the rate of change of the error, and an accumulated sum of previous errors. See [PID controller](https://en.wikipedia.org/wiki/PID_controller) on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-plant">plant</dt>
+
+<dd>
+
+The [system](term:system) or collection of actuators being controlled.
+
+</dd>
+
+<dt id="term-process-variable">process variable</dt>
+
+<dd>
+
+The term used to describe the output of a [plant](term:plant) in the context of PID control.
+
+</dd>
+
+<dt id="term-r-squared">r-squared</dt>
+
+<dd>
+
+A statistical measurement of how well a model predicts a set of data, representing the fraction of the observed variation in the independent variable that is accurately predicted by the model. The value typically runs from 0.0 (a terrible fit, equivalent to just guessing the average value of your independent variable) to 1.0 (a perfect fit). See [Coefficient_of_determination](https://en.wikipedia.org/wiki/Coefficient_of_determination) on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-reference">reference</dt>
+
+<dd>
+
+The desired state. This value is used as the reference point for a controller's error calculation.
+
+</dd>
+
+<dt id="term-rise-time">rise time</dt>
+
+<dd>
+
+The time a [system](term:system) takes to initially reach the [reference](term:reference) after applying a [step input](term:step-input).
+
+</dd>
+
+<dt id="term-RMSE">RMSE</dt>
+
+<dd>
+
+Root Mean Squared Error - Statistical measurement of how well a curve is fit to a set of data. It is calculated as the square root of the average (mean) of the squares of all the errors between the actual sample and the curve fit. It has units of the original input data. See [Root Mean Squared Error](https://en.wikipedia.org/wiki/Root-mean-square_deviation) on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-setpoint">setpoint</dt>
+
+<dd>
+
+The term used to describe the [reference](term:reference) of a PID controller.
+
+</dd>
+
+<dt id="term-settling-time">settling time</dt>
+
+<dd>
+
+The time a [system](term:system) takes to settle at the [reference](term:reference) after a [step input](term:step-input) is applied.
+
+</dd>
+
+<dt id="term-signum-function">signum function</dt>
+
+<dd>
+
+A non-continuous function that expresses the "sign" of its input. It is equal to -1 for all negative input numbers, 0 for an input of 0, and 1 for all positive input numbers. See [signum function](https://en.wikipedia.org/wiki/Sign_function) on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-state">state</dt>
+
+<dd>
+
+<dl>
+
+<dt>A characteristic of a [system](term:system) (e.g., velocity) that can be used to determine the [system](term:system)'s future behavior. In state-space notation, the state of a system is written as a column vector describing its position in state-space.</dt>
+
+<dd>
+
+- Ex. A drivetrain system might have the states $\begin{bmatrix}x \\ y \\ \theta \end{bmatrix}$ to describe its position on the field.
+- Ex. An elevator system might have the states $\begin{bmatrix} \text{position} \\ \text{velocity} \end{bmatrix}$ to describe its current height and velocity.
+
+</dd>
+
+</dl>
+
+A [system](term:system)'s state is often represented by the variable $\mathbf{x}$, a column vector with one entry per [state](term:state).
+
+</dd>
+
+<dt id="term-statistically-robust">statistically robust</dt>
+
+<dd>
+
+The property of a data processing algorithm which makes it resilient to a noisy or outlier-prone data set. Designing statistically robust algorithms on robots is important because real-world sensor data can often be unpredictable, but unexpected robot behavior is never desirable. See [Robust Statistics](https://en.wikipedia.org/wiki/Robust_statistics) on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-steady-state-error">steady-state error</dt>
+
+<dd>
+
+[Error](term:error) after [system](term:system) reaches equilibrium.
+
+</dd>
+
+<dt id="term-step-input">step input</dt>
+
+<dd>
+
+A [system](term:system) [input](term:input) that is $0$ for $t < 0$ and a constant greater than $0$ for $t \geq 0$. A step input that is $1$ for $t \geq 0$ is called a unit step input.
+
+</dd>
+
+<dt id="term-step-response">step response</dt>
+
+<dd>
+
+The response of a [system](term:system) to a [step input](term:step-input).
+
+</dd>
+
+<dt id="term-system">system</dt>
+
+<dd>
+
+A term encompassing a [plant](term:plant) and its interaction with a [controller](term:controller) and [observer](term:observer), which are treated as a single entity. Mathematically speaking, a [system](term:system) maps [inputs](term:input) to [outputs](term:output) through a linear combination of [states](term:state).
+
+</dd>
+
+<dt id="term-system-identification">system identification</dt>
+
+<dd>
+
+The process of capturing a [system](term:system)'s [dynamics](term:dynamics) in a mathematical model using measured data. The SysId toolsuite uses system identification to find kS, kV, and kA terms.
+
+</dd>
+
+<dt id="term-system-response">system response</dt>
+
+<dd>
+
+The behavior of a [system](term:system) over time for a given [input](term:input).
+
+</dd>
+
+<dt id="term-voltage">voltage</dt>
+
+<dd>
+
+The measurement of how much an electric field is "pushing" electrons through a circuit. It is sometimes called "Electromotive Force", or "EMF". It is measured in units of "Volts". It always is defined between *two* points in a circuit. If one electron travels between two points that have one volt of EMF between them, it will have been accelerated to the point of having $\frac{1}{6241509074000000000}$ joules of energy.
+
+</dd>
+
+<dt id="term-viscous-drag">viscous drag</dt>
+
+<dd>
+
+The force generated from an object moving *relatively* slowly through non-turbulent fluid. In this region, the force is roughly proportional to the *velocity* of the object. It describes the most common type of "air resistance" an FRC robot would encounter, as well as losses in a gearbox from displacing grease. See [Drag (physics)](https://en.wikipedia.org/wiki/Drag_%28physics%29#Low_Reynolds_numbers:_Stokes'_drag) on Wikipedia for more info.
+
+</dd>
+
+<dt id="term-x-dot">x-dot</dt>
+
+<dd>
+
+$\dot{\mathbf{x}}$, or x-dot: the derivative of the [state](term:state) vector $\mathbf{x}$. If the [system](term:system) had just a velocity [state](term:state), then $\dot{\mathbf{x}}$ would represent the [system](term:system)'s acceleration.
+
+</dd>
+
+<dt id="term-x-hat">x-hat</dt>
+
+<dd>
+
+$\hat{\mathbf{x}}$, or x-hat: the estimated [state](term:state) of a system, as estimated by an [observer](term:observer).
+
+</dd>
+
+</dl>

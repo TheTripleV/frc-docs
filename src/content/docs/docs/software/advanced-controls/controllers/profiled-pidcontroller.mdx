@@ -1,0 +1,134 @@
+---
+title: "Combining Motion Profiling and PID Control with ProfiledPIDController"
+---
+
+:::note
+For a guide on implementing the `ProfiledPIDController` class in the [Commands v2 framework](../../commandbased/commands-v2/what-is-command-based.mdx), see [Combining Motion Profiling and PID in Command-Based](../../commandbased/commands-v2/profilepid-subsystems-commands.mdx).
+:::
+
+In the previous article, we saw how to use the `TrapezoidProfile` class to create and use a trapezoidal motion profile.  The example code from that article demonstrates manually composing the `TrapezoidProfile` class with the external PID control feature of a "smart" motor controller.
+
+This combination of functionality (a motion profile for generating setpoints combined with a PID controller for following them) is extremely common.  To facilitate this, WPILib comes with a `ProfiledPIDController` class ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.math/org/wpilib/math/controller/ProfiledPIDController.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1math_1_1_profiled_p_i_d_controller.html), [`Python`](py:class:wpimath.ProfiledPIDController)) that does most of the work of combining these two functionalities.  The API of the `ProfiledPIDController` is very similar to that of the `PIDController`, allowing users to add motion profiling to a PID-controlled mechanism with very few changes to their code.
+
+## Using the ProfiledPIDController class
+
+:::note
+In C++, the `ProfiledPIDController` class is templated on the unit type used for distance measurements, which may be angular or linear.  The passed-in values *must* have units consistent with the distance units, or a compile-time error will be thrown.  For more information on C++ units, see [The C++ Units Library](../../basic-programming/cpp-units.mdx).
+:::
+
+:::note
+Much of the functionality of `ProfiledPIDController` is effectively identical to that of `PIDController`.  Accordingly, this article will only cover features that are substantially-changed to accommodate the motion profiling functionality.  For information on standard `PIDController` features, see [PID Control in WPILib](./pidcontroller.mdx).
+:::
+
+### Constructing a ProfiledPIDController
+
+:::note
+C++ is often able to infer the type of the inner classes, and thus a simple initializer list (without the class name) can be sent as a parameter.  The full class name is included in the example below for clarity.
+:::
+
+Creating a `ProfiledPIDController` is nearly identical to [creating a PIDController](./pidcontroller.mdx#constructing-a-pidcontroller).  The only difference is the need to supply a set of [trapezoidal profile constraints](./trapezoidal-profiles.mdx#constraints), which will be automatically forwarded to the internally-generated `TrapezoidProfile` instances:
+
+<CodeTabs>
+
+```java
+// Creates a ProfiledPIDController
+// Max velocity is 5 meters per second
+// Max acceleration is 10 meters per second
+ProfiledPIDController controller = new ProfiledPIDController(
+  kP, kI, kD,
+  new TrapezoidProfile.Constraints(5, 10));
+```
+
+```cpp
+// Creates a ProfiledPIDController
+// Max velocity is 5 meters per second
+// Max acceleration is 10 meters per second
+wpi::math::ProfiledPIDController<units::meters> controller(
+  kP, kI, kD,
+  wpi::math::TrapezoidProfile<units::meters>::Constraints{5_mps, 10_mps_sq});
+```
+
+```python
+from wpimath.controller import ProfiledPIDController
+from wpimath.trajectory import TrapezoidProfile
+  # Creates a ProfiledPIDController
+# Max velocity is 5 meters per second
+# Max acceleration is 10 meters per second
+controller = ProfiledPIDController(
+  kP, kI, kD,
+  TrapezoidProfile.Constraints(5, 10))
+```
+
+</CodeTabs>
+
+### Goal vs Setpoint
+
+A major difference between a standard `PIDController` and a `ProfiledPIDController` is that the actual *setpoint* of the control loop is not directly specified by the user.  Rather, the user specifies a *goal* position or state, and the setpoint for the controller is computed automatically from the generated motion profile between the current state and the goal.  So, while the user-side call looks mostly identical:
+
+<CodeTabs>
+
+```java
+// Calculates the output of the PID algorithm based on the sensor reading
+// and sends it to a motor
+motor.set(controller.calculate(encoder.getDistance(), goal));
+```
+
+```cpp
+// Calculates the output of the PID algorithm based on the sensor reading
+// and sends it to a motor
+motor.Set(controller.Calculate(encoder.GetDistance(), goal));
+```
+
+```python
+# Calculates the output of the PID algorithm based on the sensor reading
+# and sends it to a motor
+motor.set(controller.calculate(encoder.get_distance(), goal))
+```
+
+</CodeTabs>
+
+The specified `goal` value (which can be either a position value or a `TrapezoidProfile.State`, if nonzero velocity is desired) is *not* necessarily the *current* setpoint of the loop - rather, it is the *eventual* setpoint once the generated profile terminates.
+
+#### Getting/Using the Setpoint
+
+Since the `ProfiledPIDController` goal differs from the setpoint, it is often desirable to poll the current setpoint of the controller (for instance, to get values to use with [feedforward](./combining-feedforward-feedback.mdx#using-feedforward-components-with-pid)).  This can be done with the `getSetpoint()` method.
+
+The returned setpoint might then be used as in the following example:
+
+<CodeTabs>
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/snippets/profiledpidfeedforward/Robot.java" lang="java" lines="37-42" linenoMatch />
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/snippets/ProfiledPIDFeedforward/cpp/Robot.cpp" lang="c++" lines="25-32" linenoMatch />
+
+```python
+from wpilib.controller import ProfiledPIDController
+from wpilib.controller import SimpleMotorFeedforward
+def __init__(self):
+    # Assuming encoder, motor, controller are already defined
+    self.lastSpeed = 0
+    # Assuming feedforward is a SimpleMotorFeedforward object
+    self.feedforward = SimpleMotorFeedforward(ks=0.0, kv=0.0, ka=0.0)
+def goToPosition(self, goalPosition: float):
+    pidVal = self.controller.calculate(self.encoder.get_distance(), goalPosition)
+    self.motor.set_voltage(
+        pidVal
+        + self.feedforward.calculate(self.lastSpeed, self.controller.get_setpoint().velocity))
+    self.lastSpeed = self.controller.get_setpoint().velocity
+```
+
+</CodeTabs>
+
+## Complete Usage Example
+
+A more complete example of `ProfiledPIDController` usage is provided in the ElevatorProfilePID example project ([Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/elevatorprofiledpid), [C++](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/ElevatorProfiledPID/cpp), [Python](https://github.com/robotpy/mostrobotpy/tree/main/examples/robot/ElevatorProfiledPID)):
+
+<CodeTabs>
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/elevatorprofiledpid/Robot.java" lang="java" lines="5-" linenoMatch />
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/ElevatorProfiledPID/cpp/Robot.cpp" lang="c++" lines="5-" linenoMatch />
+
+<RemoteCode src="https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/ElevatorProfiledPID/robot.py" lang="python" lines="8-" linenoMatch />
+
+</CodeTabs>

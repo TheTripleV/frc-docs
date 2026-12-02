@@ -1,0 +1,49 @@
+---
+title: "Widgets for the Command-Based Framework"
+---
+
+Glass also has several widgets that are specific to the [command-based framework](../../commandbased/index.mdx). These include widgets to schedule commands, view actively running commands on a specific subsystem, or view the state of the [command scheduler](../../commandbased/commands-v2/command-scheduler.mdx).
+
+## Command Selector Widget
+
+The <Gui>Command Selector</Gui>  widget allows you to start and cancel a specific instance of a command (sent over NetworkTables) from Glass. For example, you can create an instance of `MyCommand` and send it to SmartDashboard:
+
+<CodeTabs>
+
+```java
+MyCommand command = new MyCommand(...);
+SmartDashboard.putData("My Command", command);
+```
+
+```cpp
+#include <frc/smartdashboard/SmartDashboard.h>
+...
+MyCommand command{...};
+wpi::SmartDashboard::PutData("My Command", &command);
+```
+
+```python
+from wpilib import SmartDashboard
+command = MyCommand(...)
+SmartDashboard.put_data("My Command", command)
+```
+
+</CodeTabs>
+
+![Command Selector widget showing that "MyCommand" is running with the option to cancel](./images/command-selector.png)
+
+The widget has two states. When the command is not running, a <Gui>Run</Gui> button will appear -- clicking it will schedule the command. When the command is running, a <Gui>Cancel</Gui> button, accompanied by <Gui>Running...</Gui> text, will appear (as shown above). This will cancel the command.
+
+## Subsystem Widget
+
+The <Gui>Subsystem</Gui> widget can be used to see the default command and the currently scheduled command on a specific subsystem. If you are using the `SubsystemBase` base class, your subsystem will be automatically sent to NetworkTables over LiveWindow. To view this widget, look under the <Gui>LiveWindow</Gui> main table name in the <Gui>NetworkTables</Gui> menu.
+
+![Subsystem widget showing the state of "DriveSubsystem". Default Command: "DefaultDrive". Current Command: "DriveDistance"](./images/subsystem.png)
+
+## Command Scheduler Widget
+
+The <Gui>Command Scheduler</Gui> widget allows you to see all currently scheduled commands. In addition, any of these commands can be canceled from the GUI.
+
+![Scheduler widget. Scheduled commands are "DriveDistance" and "MyCommand". Both have the option to cancel.](./images/scheduler.png)
+
+The `CommandScheduler` instance is automatically sent to NetworkTables over LiveWindow. To view this widget, look under the <Gui>LiveWindow</Gui> main table name in the <Gui>NetworkTables</Gui> menu.

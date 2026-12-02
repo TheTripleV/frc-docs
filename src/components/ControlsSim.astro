@@ -1,0 +1,47 @@
+---
+// Interactive controls tuning simulation (was a raw HTML block + controls_js_sim).
+// <ControlsSim sim="FlywheelPIDF" id="flywheel_feedback" strategy="feedback" />
+interface Props {
+  sim: string;
+  id: string;
+  strategy?: "feedforward" | "feedback" | "both";
+}
+const { sim, id, strategy } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const args = JSON.stringify(strategy ? [id, strategy] : [id]);
+---
+
+<link rel="stylesheet" href={`${base}static/pid-tune.css`} />
+<div
+  class="viz-div not-content"
+  id={`${id}_container`}
+  data-sim={sim}
+  data-args={args}
+  data-src={`${base}static/pid-tune.js`}
+>
+  <div>
+    <div class="col" id={`${id}_plotVals`}></div>
+    <div class="col" id={`${id}_plotVolts`}></div>
+  </div>
+  <div class="flex-grid">
+    <div class="col" id={`${id}_viz`}></div>
+    <div id={`${id}_ctrls`}></div>
+  </div>
+</div>
+<script is:inline>
+  // pid-tune.js is a classic script declaring global classes: load it once per page.
+  if (!window.__wpilibSims) {
+    window.__wpilibSims = true;
+    addEventListener("load", () => {
+      const first = document.querySelector(".viz-div[data-sim]");
+      const s = document.createElement("script");
+      s.src = first.dataset.src;
+      s.onload = () =>
+        document.querySelectorAll(".viz-div[data-sim]").forEach((el) => {
+          const Sim = eval(el.dataset.sim);
+          window["sim_" + el.id] = new Sim(...JSON.parse(el.dataset.args));
+        });
+      document.head.append(s);
+    });
+  }
+</script>

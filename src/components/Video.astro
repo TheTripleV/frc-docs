@@ -1,0 +1,48 @@
+---
+// An HTML5 video (was sphinxcontrib-video). Videos without controls toggle play/pause when clicked.
+interface Props {
+  src: string;
+  alt?: string;
+  autoplay?: boolean;
+  nocontrols?: boolean;
+  loop?: boolean;
+  muted?: boolean;
+  playsinline?: boolean;
+  poster?: string;
+  preload?: string;
+  width?: string | number;
+  height?: string | number;
+  align?: string;
+  caption?: string;
+  class?: string;
+}
+const p = Astro.props;
+const type = p.src.endsWith(".webm") ? "video/webm" : "video/mp4";
+---
+
+<figure class={`wpilib-video align-${p.align ?? "center"} ${p.class ?? ""}`}>
+  <video
+    autoplay={p.autoplay}
+    controls={!p.nocontrols}
+    loop={p.loop}
+    muted={p.muted || p.autoplay}
+    playsinline={p.playsinline}
+    poster={p.poster}
+    preload={p.preload}
+    width={p.width}
+    height={p.height}
+    aria-label={p.alt}
+    data-click-toggle={p.nocontrols ? "" : undefined}
+  >
+    <source src={p.src} type={type} />
+    <a href={p.src}>{p.alt ?? p.src}</a>
+  </video>
+  {p.caption && <figcaption>{p.caption}</figcaption>}
+</figure>
+
+<script>
+  document.addEventListener("click", (e) => {
+    const v = (e.target as HTMLElement).closest?.("video[data-click-toggle]") as HTMLVideoElement | null;
+    if (v) v.paused ? v.play() : v.pause();
+  });
+</script>

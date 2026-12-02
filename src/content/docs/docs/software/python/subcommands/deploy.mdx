@@ -1,0 +1,124 @@
+---
+title: "Deploy Python program to roboRIO"
+---
+
+:::note
+Before deploying the code to your robot, you must start by [installing RobotPy on your computer](../../../zero-to-robot/step-2/python-setup.mdx)
+
+In particular, it is expected that you have run `robotpy sync` to download all of the roboRIO python dependencies.
+:::
+
+<Tabs>
+
+<TabItem label="Windows" sync="windows">
+
+```sh
+py -3 -m robotpy deploy
+```
+
+</TabItem>
+
+<TabItem label="macOS" sync="macos">
+
+```sh
+python3 -m robotpy deploy
+```
+
+</TabItem>
+
+<TabItem label="Linux" sync="linux">
+
+```sh
+python3 -m robotpy deploy
+```
+
+</TabItem>
+
+</Tabs>
+
+When you execute the `robotpy deploy` subcommand, it will do the following:
+
+- Run `pytest` tests on your code (will exit if they fail)
+- Install Python on the roboRIO (if not already present)
+- Install python packages on the roboRIO as specified by your `pyproject.toml` (if not already present)
+- Copy the entire robot project directory to the roboRIO and execute it
+
+:::warning
+Avoid powering off the robot while deploying robot code. Interrupting the deployment process can corrupt the Systemcore filesystem and prevent your code from working until the Systemcore is [re-imaged](../../../zero-to-robot/step-3/imaging-your-systemcore.mdx).
+:::
+
+When successful, you will see a `SUCCESS: Deploy was successful!` message.
+
+You can watch your robot code's output (and see any problems) with netconsole by using the Driver Station Log Viewer or [pynetconsole](https://github.com/robotpy/pynetconsole). You can use netconsole and the normal WPILib tools to interact with the running robot code.
+
+:::seealso
+[Viewing Console Output](../../vscode-overview/viewing-console-output.mdx)
+:::
+
+**Immediate feedback via Netconsole**
+
+When deploying the code to the roboRIO, you can have immediate feedback by adding the option <Gui>--nc</Gui>. This will cause the deploy command to show your program's console output, by launching a netconsole listener.
+
+<Tabs>
+
+<TabItem label="Windows" sync="windows">
+
+```sh
+py -3 -m robotpy deploy --nc
+```
+
+</TabItem>
+
+<TabItem label="macOS" sync="macos">
+
+```sh
+python3 -m robotpy deploy --nc
+```
+
+</TabItem>
+
+<TabItem label="Linux" sync="linux">
+
+```sh
+python3 -m robotpy deploy --nc
+```
+
+</TabItem>
+
+</Tabs>
+
+:::note
+Viewing netconsole output requires the driver station software to be connected to your robot
+:::
+
+**Skipping Tests**
+
+In the event that the tests are failing but you want to upload the code anyway, you can skip them by adding the option <Gui>--skip-tests</Gui>.
+
+<Tabs>
+
+<TabItem label="Windows" sync="windows">
+
+```sh
+py -3 -m robotpy deploy --skip-tests
+```
+
+</TabItem>
+
+<TabItem label="macOS" sync="macos">
+
+```sh
+python3 -m robotpy deploy --skip-tests
+```
+
+</TabItem>
+
+<TabItem label="Linux" sync="linux">
+
+```sh
+python3 -m robotpy deploy --skip-tests
+```
+
+</TabItem>
+
+</Tabs>

@@ -1,0 +1,102 @@
+---
+title: "The Field2d Widget"
+---
+
+Glass supports displaying your robot's position on the field using the <Gui>Field2d</Gui> widget. An instance of the `Field2d` class should be created, sent over NetworkTables, and updated periodically with the latest robot pose in your robot code.
+
+## Sending Robot Pose from User Code
+
+To send your robot's position (usually obtained by [odometry](../../kinematics-and-odometry/intro-and-chassis-velocities.mdx#what-is-odometry) or a pose estimator), a `Field2d` instance must be created in robot code and sent over NetworkTables. The instance must then be updated periodically with the latest robot pose.
+
+<CodeTabs>
+
+```java
+private final Field2d m_field = new Field2d();
+// Do this in either robot or subsystem init
+SmartDashboard.putData("Field", m_field);
+// Do this in either robot periodic or subsystem periodic
+m_field.setRobotPose(m_odometry.getPoseMeters());
+```
+
+```cpp
+#include <frc/smartdashboard/Field2d.h>
+#include <frc/smartdashboard/SmartDashboard.h>
+wpi::Field2d m_field;
+// Do this in either robot or subsystem init
+wpi::SmartDashboard::PutData("Field", &m_field);
+// Do this in either robot periodic or subsystem periodic
+m_field.SetRobotPose(m_odometry.GetPose());
+```
+
+```python
+from wpilib import SmartDashboard, Field2d
+self.field = Field2d()
+# Do this in either robot or subsystem init
+SmartDashboard.put_data("Field", self.field)
+# Do this in either robot periodic or subsystem periodic
+self.field.set_robot_pose(self.odometry.get_pose())
+```
+
+</CodeTabs>
+
+## Sending Trajectories to Field2d
+
+Visualizing your trajectory is a great debugging step for verifying that your trajectories are created as intended. Trajectories can be easily visualized in [Field2d](#) using the `setTrajectory()`/`SetTrajectory()` functions.
+
+<CodeTabs>
+
+<RemoteCode src="https://github.com/wpilibsuite/allwpilib/raw/v2024.3.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/ramsetecontroller/Robot.java" lang="java" lines="44-61" linenoMatch />
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpilibcExamples/src/main/cpp/examples/RamseteController/cpp/Robot.cpp" lang="c++" lines="18-30" linenoMatch />
+
+<RemoteCode src="https://raw.githubusercontent.com/robotpy/examples/2024.0.0b4/RamseteController/robot.py" lang="python" lines="19,26-39,46-53" />
+
+</CodeTabs>
+
+## Viewing Trajectories with Glass
+
+The sent trajectory can be viewed with [Glass](./index.mdx) through the dropdown <Gui>NetworkTables</Gui> -\> <Gui>SmartDashboard</Gui> -\> <Gui>Field2d</Gui>.
+
+![Picture containing Field2d and the generated trajectory](./images/sent-trajectory.png)
+
+:::note
+The above example which uses the RamseteController ([Java](https://github.com/wpilibsuite/allwpilib/blob/a610379965680a8f9214d5f0db3a8e1bc20d4712/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/ramsetecontroller/Robot.java) / [C++](https://github.com/wpilibsuite/allwpilib/blob/a610379965680a8f9214d5f0db3a8e1bc20d4712/wpilibcExamples/src/main/cpp/examples/RamseteController/cpp/Robot.cpp) / [Python](https://github.com/robotpy/examples/tree/2024.0.0b4/RamseteController)) will not show the sent trajectory until autonomous is enabled at least once.
+:::
+
+## Viewing the Robot Pose in Glass
+
+After sending the `Field2d` instance over NetworkTables, the <Gui>Field2d</Gui> widget can be added to Glass by selecting <Gui>NetworkTables</Gui> in the menu bar, choosing the table name that the instance was sent over, and then clicking on the <Gui>Field</Gui> button.
+
+![](./images/select-field2d.png)
+
+Once the widget appears, you can resize and place it on the Glass workspace as you desire. Right-clicking the top of the widget will allow you to customize the name of the widget, select a custom field image, select a custom robot image, and choose the dimensions of the field and robot.
+
+## Selecting Field Image
+
+You can choose from an existing field layout using the <Gui>Image</Gui> drop-down. Or you can select a custom file by setting the <Gui>Image</Gui> to `Custom` and selecting <Gui>Choose JSON/image...</Gui>. You can choose to either select an image file or a PathWeaver JSON file as long as the image file is in the same directory.  Choosing the JSON file will automatically import the correct location of the field in the image and the correct size of the field.
+
+:::note
+You can retrieve the latest field image and JSON files from [here](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/fields/src/main/native/resources/org/wpilib/fields).
+:::
+
+![](./images/field2d-options.png)
+
+## Modifying Pose Style
+
+Poses can be customized in a plethora of ways by right clicking on the Field2d menu bar. Examples of customization are: line width, line weight, style, arrow width, arrow weight, color, etc.
+
+![Showcases the right click menu of field2d customization options](./images/line-options.png)
+
+One usage of customizing the pose style is converting the previously shown `traj` pose object to a line, rather than a list of poses. Click on the <Gui>Style</Gui> dropdown box and select <Gui>Line</Gui>. You should notice an immediate change in how the trajectory looks.
+
+![Selecting the "style" dropdown and then selecting "line".](./images/changing-style-line.png)
+
+Now, uncheck the <Gui>Arrows</Gui> checkbox. This will cause our trajectory to look like a nice and fluid line!
+
+![Unchecked arrows checkbox to showcase fluid line.](./images/unchecked-arrow-trajectory.png)
+
+## Viewing Pose Data with AdvantageScope
+
+[AdvantageScope](../advantagescope.mdx) is an alternative option for viewing pose data from a `Field2d` object, including data recorded to a log file using [WPILib data logs](../../telemetry/datalog.mdx). Both 2D and 3D visualizations are supported. See the documentation for the [odometry](https://docs.advantagescope.org/tab-reference/odometry) and [3D field](https://docs.advantagescope.org/tab-reference/3d-field) tabs for more details.
+
+![Screenshot of an AdvantageScope window displaying a robot and trajectory on a 3D field.](./images/advantagescope-field2d.png)

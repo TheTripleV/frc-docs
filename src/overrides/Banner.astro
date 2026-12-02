@@ -1,0 +1,20 @@
+---
+// "You are viewing the latest (development) docs" warning (was versionwarning).
+import Default from "@astrojs/starlight/components/Banner.astro";
+import { latestWarning } from "../lib/site.mjs";
+---
+
+<Default />
+<div class="sl-banner wpilib-version-warning" hidden>
+  <strong>{latestWarning.title}</strong>
+  <Fragment set:html={latestWarning.html} />
+</div>
+<script>
+  const banner = document.querySelector<HTMLElement>(".wpilib-version-warning");
+  if (banner && location.pathname.includes("/latest/")) {
+    banner.hidden = false;
+    banner.querySelectorAll<HTMLAnchorElement>("a[data-stable-link]").forEach((a) => {
+      a.href = location.href.replace("/latest/", "/stable/");
+    });
+  }
+</script>

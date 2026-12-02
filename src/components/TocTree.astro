@@ -1,0 +1,64 @@
+---
+// Renders one of this page's `toctree:` frontmatter entries inline, like Sphinx's toctree directive.
+import { loadDocs, toctreeEntries, docHeadings } from "../lib/toctree.mjs";
+import { makeId } from "../plugins/make-id.mjs";
+import { docnameFromId, pageHref } from "../lib/docname";
+
+interface Props {
+  index?: number;
+  /** the page this toctree is on (filled in automatically at build time) */
+  doc?: string;
+}
+const { index = 0, doc } = Astro.props;
+const docs = loadDocs();
+const here = doc ?? docnameFromId(Astro.locals.starlightRoute.entry.id);
+const toc = docs.get(here)?.toctree?.[index];
+if (!toc) throw new Error(`<TocTree index={${index}}> on ${here}: no such toctree in frontmatter`);
+const maxdepth = toc.maxdepth ?? 99;
+
+type Item = { title: string; href: string; children: Item[] };
+function docItem(docname: string, title: string, depth: number, seen: Set<string>): Item {
+  const item: Item = { title, href: pageHref(docname), children: [] };
+  if (depth >= maxdepth || seen.has(docname)) return item;
+  seen = new Set(seen).add(docname);
+  const doc = docs.get(docname)!;
+  if (!toc.titlesonly) {
+    // sections (nested by heading level)
+    const stack: { depth: number; item: Item }[] = [];
+    for (const h of docHeadings(doc.file, makeId)) {
+      const level = depth + (h.depth - 1);
+      if (level > maxdepth) continue;
+      const it: Item = { title: h.text, href: `${pageHref(docname)}#${h.id}`, children: [] };
+      while (stack.length && stack.at(-1)!.depth >= h.depth) stack.pop();
+      (stack.at(-1)?.item.children ?? item.children).push(it);
+      stack.push({ depth: h.depth, item: it });
+    }
+  }
+  for (const t of doc.toctree) {
+    if (t.mimic) continue;
+    for (const e of toctreeEntries(docs, docname, t)) {
+      item.children.push(
+        e.docname ? docItem(e.docname, e.title, depth + 1, seen) : { title: e.title, href: e.href, children: [] },
+      );
+    }
+  }
+  return item;
+}
+const items: Item[] = toctreeEntries(docs, here, toc).map((e: any) =>
+  e.docname ? docItem(e.docname, e.title, 1, new Set([here])) : { title: e.title, href: e.href, children: [] },
+);
+---
+
+<div class="toctree-wrapper">
+  {toc.caption && <p class="caption">{toc.caption}</p>}
+  <ul>
+    {items.map(function render(it: Item): any {
+      return (
+        <li>
+          <a href={it.href}>{it.title}</a>
+          {it.children.length > 0 && <ul>{it.children.map(render)}</ul>}
+        </li>
+      );
+    })}
+  </ul>
+</div>

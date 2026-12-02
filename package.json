@@ -1,0 +1,60 @@
+{
+  "name": "wpilib-docs",
+  "private": true,
+  "type": "module",
+  "version": "2027.0.0",
+  "description": "WPILib documentation (Astro + Starlight, MDX)",
+  "license": "CC-BY-4.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "build:lang": "node scripts/i18n/build-lang.mjs",
+    "preview": "astro preview",
+    "pdf": "node scripts/pdf.mjs",
+    "htmlzip": "node scripts/htmlzip.mjs",
+    "i18n:extract": "node scripts/i18n/extract.mjs",
+    "lint": "node scripts/lint.mjs",
+    "sizecheck": "node scripts/imagesizecheck.mjs src/content/docs 500",
+    "linkcheck": "node scripts/linkcheck.mjs",
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "format": "prettier --write \"src/**/*.{astro,ts,mjs,js,css}\" \"scripts/**/*.mjs\" astro.config.mjs",
+    "format:check": "prettier --check \"src/**/*.{astro,ts,mjs,js,css}\" \"scripts/**/*.mjs\" astro.config.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/starlight": "^0.43.2",
+    "@expressive-code/plugin-line-numbers": "^0.44.4",
+    "acorn": "^8.19.0",
+    "acorn-jsx": "^5.3.2",
+    "astro": "^7.4.14",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.3",
+    "gettext-parser": "^10.0.0",
+    "hast-util-to-string": "^3.0.1",
+    "katex": "^0.19.1",
+    "mdast-util-to-string": "^4.0.0",
+    "minisearch": "^7.2.0",
+    "node-html-parser": "^9.0.7",
+    "rehype-katex": "^7.0.1",
+    "rehype-stringify": "^10.0.1",
+    "remark-directive": "^4.0.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-mdx": "^3.1.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "sharp": "^0.35.6",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2"
+  }
+}

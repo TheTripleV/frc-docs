@@ -45,14 +45,18 @@ jobs:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
           NUMBER: ${{ github.event.issue.number }}
 
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
       # Run Inspector
       - name: Inspect RLIs
-        uses: docker://ghcr.io/starlight220/inspector:v1.12
         id: inspector
-        with:
-          root: ${{ github.workspace }}
-        env:
-          INSPECTOR_CONFIG: '.github/workflows/inspector.json'
+        run: node scripts/rli-inspector.mjs ${{ steps.trigger-all.outputs.triggered == 'true' && '--fix' || '' }}
 
       # If autofix is triggered, commit changes
       - name: Commit

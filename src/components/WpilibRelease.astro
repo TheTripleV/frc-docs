@@ -1,0 +1,96 @@
+---
+// Download card for a WPILib release (was the `wpilibrelease` directive).
+import { fetchJson, fetchText } from "../lib/remote.mjs";
+import { markdownToHtml } from "../lib/markdown.mjs";
+import { isPrBuild } from "../lib/site.mjs";
+
+interface Props {
+  version: string;
+}
+const { version } = Astro.props;
+const releasePage = `https://github.com/wpilibsuite/allwpilib/releases/tag/${version}`;
+let release: any = null;
+let installers: Record<string, { file: string; size: string }> = {};
+const cfFolder = `https://packages.wpilib.workers.dev/installer/${version}`;
+const artifactoryFolder = `https://frcmaven.wpi.edu/api/download/installer/${version}`;
+if (!isPrBuild) {
+  try {
+    release = await fetchJson(`https://api.github.com/repos/wpilibsuite/allwpilib/releases/tags/${version}`);
+    // The upstream Sphinx extension picked the last row for every OS; match by file name instead.
+    const listing = await fetchText(`${cfFolder}/`);
+    const rows = [...listing.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) =>
+      [...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => c[1].replace(/<[^>]+>/g, "").trim()),
+    );
+    const patterns: Record<string, RegExp> = { Win64: /Windows-x64/, macOS: /macOS-Intel/, macOSArm: /macOS-Arm64/ };
+    for (const [os, re] of Object.entries(patterns)) {
+      const row = rows.find((r) => r.length >= 3 && re.test(r[0]));
+      if (row) installers[os] = { file: `/${row[0]}`, size: row[2] };
+    }
+  } catch (e) {
+    console.warn(`[wpilib-docs] WpilibRelease ${version}: ${e}`);
+  }
+}
+const notes = release?.body
+  ? await markdownToHtml(
+      release.body
+        .replace(/\r/g, "")
+        .split("```")
+        .map((s: string, i: number) => (i % 2 ? s.replace(/^\n+|\n+$/g, "") : s))
+        .join("```"),
+    )
+  : "";
+const date = release
+  ? new Date(release.published_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
+  : "";
+---
+
+<div class="wpilib-card wpilib-release">
+  <div class="wpilib-card__header">{release ? `${release.name} - ${date}` : version}</div>
+  <p>
+    <strong>WPILib Installer</strong>
+  </p>
+  <a
+    class="wpilib-button wpilib-button--primary wpilib-button--expand wpilib-button--shadow wpilibrelease-dl-button"
+    href={release?.html_url ?? releasePage}
+    data-installers={JSON.stringify(installers)}
+    data-cf={cfFolder}
+    data-artifactory={artifactoryFolder}
+  >
+    Downloads
+  </a>
+  <p>
+    <a href={release?.html_url ?? releasePage}>Downloads for other platforms</a>
+  </p>
+  {notes && (
+    <details>
+      <summary>Release Notes</summary>
+      <div set:html={notes} />
+    </details>
+  )}
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    const btn = document.querySelector<HTMLAnchorElement>(".wpilibrelease-dl-button");
+    const nav = navigator as any;
+    if (!btn || !nav.userAgentData?.getHighEntropyValues) return;
+    const installers = JSON.parse(btn.dataset.installers || "{}");
+    const ua = await nav.userAgentData.getHighEntropyValues(["architecture", "platform"]);
+    let base = btn.dataset.artifactory;
+    try {
+      await fetch("https://packages.wpilib.workers.dev/", { mode: "no-cors" });
+      base = btn.dataset.cf;
+    } catch {}
+    const pick = (os: string, label: string) => {
+      const i = installers[os];
+      if (!i) return;
+      btn.href = `${base}${i.file}`;
+      btn.textContent = `Download for ${label} - ${i.size}`;
+    };
+    if (ua.platform === "Windows") pick("Win64", "Windows");
+    else if (ua.platform === "macOS") {
+      if (ua.architecture === "x86") pick("macOS", "macOS Intel");
+      else if (String(ua.architecture).includes("arm")) pick("macOSArm", "macOS Arm | Apple Silicon");
+    }
+  });
+</script>

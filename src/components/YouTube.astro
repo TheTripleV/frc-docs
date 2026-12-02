@@ -1,0 +1,30 @@
+---
+// Embedded YouTube video (was sphinxcontrib-youtube).
+interface Props {
+  id: string;
+  width?: string;
+  height?: string;
+  aspect?: string;
+  align?: string;
+  urlParameters?: string;
+  privacyMode?: string | boolean;
+}
+const { id, width, height, aspect = "16:9", align = "center", urlParameters = "", privacyMode } = Astro.props;
+const host = privacyMode ? "https://www.youtube-nocookie.com" : "https://www.youtube.com";
+const [aw, ah] = aspect.split(":").map(Number);
+const style = width || height ? `width:${width ?? "100%"};height:${height ?? "auto"}` : `aspect-ratio:${aw}/${ah}`;
+---
+
+<div class={`wpilib-youtube align-${align}`} style={style}>
+  <iframe
+    src={`${host}/embed/${id}${urlParameters}`}
+    title="YouTube video player"
+    loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen
+  ></iframe>
+  <a class="only-print" href={`https://www.youtube.com/watch?v=${id}`}>
+    https://www.youtube.com/watch?v={id}
+  </a>
+</div>

@@ -1,0 +1,93 @@
+{
+  "en": {
+    "note": "Note",
+    "tip": "Tip",
+    "hint": "Hint",
+    "important": "Important",
+    "warning": "Warning",
+    "caution": "Caution!",
+    "attention": "Attention!",
+    "danger": "!DANGER!",
+    "error": "Error",
+    "seealso": "See also",
+    "todo": "Todo"
+  },
+  "es": {
+    "note": "Nota",
+    "tip": "Consejo",
+    "hint": "Sugerencia",
+    "important": "Importante",
+    "warning": "Advertencia",
+    "caution": "¡Precaución!",
+    "attention": "¡Atención!",
+    "danger": "¡PELIGRO!",
+    "error": "Error",
+    "seealso": "Ver también",
+    "todo": "Por hacer"
+  },
+  "fr": {
+    "note": "Note",
+    "tip": "Astuce",
+    "hint": "Indication",
+    "important": "Important",
+    "warning": "Avis",
+    "caution": "Avertissement!",
+    "attention": "Attention!",
+    "danger": "!DANGER!",
+    "error": "Erreur",
+    "seealso": "Voir aussi",
+    "todo": "À faire"
+  },
+  "he": {
+    "note": "הערה",
+    "tip": "טיפ",
+    "hint": "רמז",
+    "important": "חשוב",
+    "warning": "אזהרה",
+    "caution": "זהירות",
+    "attention": "תשומת לב",
+    "danger": "סכנה",
+    "error": "שגיאה",
+    "seealso": "ראה גם",
+    "todo": "לעשות"
+  },
+  "pt": {
+    "note": "Note",
+    "tip": "Tip",
+    "hint": "Hint",
+    "important": "Important",
+    "warning": "Warning",
+    "caution": "Caution",
+    "attention": "Attention",
+    "danger": "Danger",
+    "error": "Error",
+    "seealso": "Veja também",
+    "todo": "Por fazer"
+  },
+  "tr": {
+    "note": "Note",
+    "tip": "Tip",
+    "hint": "Hint",
+    "important": "Important",
+    "warning": "Warning",
+    "caution": "Caution",
+    "attention": "Attention",
+    "danger": "Danger",
+    "error": "Error",
+    "seealso": "Ayrıca bakınız",
+    "todo": "Yapılacaklar"
+  },
+  "zh_CN": {
+    "note": "注解",
+    "tip": "技巧",
+    "hint": "提示",
+    "important": "重要",
+    "warning": "警告",
+    "caution": "小心",
+    "attention": "注意",
+    "danger": "危险",
+    "error": "错误",
+    "seealso": "参见",
+    "todo": "待处理"
+  }
+}

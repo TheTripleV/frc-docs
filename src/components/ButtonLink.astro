@@ -1,0 +1,29 @@
+---
+// A link styled as a button (sphinx-design button-ref / button-link).
+// `href` may be another page (./foo.mdx) - it is resolved and checked at build time.
+interface Props {
+  href: string;
+  color?: string;
+  outline?: boolean;
+  expand?: boolean;
+  shadow?: boolean;
+  align?: string;
+  tooltip?: string;
+  class?: string;
+}
+const { href, color = "primary", outline, expand, shadow, tooltip, class: cls } = Astro.props;
+const classes = [
+  "wpilib-button",
+  `wpilib-button--${color}`,
+  outline && "wpilib-button--outline",
+  expand && "wpilib-button--expand",
+  shadow && "wpilib-button--shadow",
+  cls,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<a href={href} class={classes} title={tooltip}>
+  <slot />
+</a>

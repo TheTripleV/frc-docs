@@ -1,0 +1,11 @@
+---
+// Content only for the website ("html") or only for the PDF ("print").
+interface Props {
+  format: "html" | "print";
+}
+const { format } = Astro.props;
+---
+
+<div class={`only-${format}`}>
+  <slot />
+</div>

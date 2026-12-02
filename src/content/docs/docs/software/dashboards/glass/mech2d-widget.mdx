@@ -1,0 +1,77 @@
+---
+title: "The Mechanism2d Widget"
+---
+
+Glass supports displaying stick-figure representations of your robot's mechanisms using the <Gui>Mechanism2d</Gui> widget. It supports combinations of ligaments that can rotate and / or extend or retract, such as arms and elevators and they can be combined for more complicated mechanisms. An instance of the `Mechanism2d` class should be created and populated, sent over NetworkTables, and updated periodically with the latest mechanism states in your robot code. It can also be used with the [Physics Simulation](../../wpilib-tools/robot-simulation/physics-sim.mdx) to visualize and program your robot's mechanisms before the robot is built.
+
+## Creating and Configuring the Mechanism2d Instance
+
+The `Mechanism2d` object is the "canvas" where the mechanism is drawn. The root node is where the mechanism is anchored to `Mechanism2d`. For a single jointed arm this would be the pivot point. For an elevator, this would be where it's attached to the robot's base. To get a root node (represented by a `MechanismRoot2d` object), call `getRoot(name, x, y)` on the container `Mechanism2d` object. The name is used to name the root within NetworkTables, and should be unique, but otherwise isn't important. The `x / y` coordinate system follows the same orientation as `Field2d` - `(0,0)` is bottom left.
+
+In the examples below, an elevator is drawn, with a rotational wrist on top of the elevator. The full Mechanism2d example is available in [Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/mechanism2d/Robot.java) / [C++](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/Mechanism2d/cpp/Robot.cpp)
+
+<CodeTabs>
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibjExamples/src/main/java/org/wpilib/examples/mechanism2d/Robot.java" lang="java" lines="43-46" linenoMatch />
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibcExamples/src/main/cpp/examples/Mechanism2d/cpp/Robot.cpp" lang="c++" lines="57-60" linenoMatch />
+
+<RemoteCode src="https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/Mechanism2d/robot.py" lang="python" lines="34-37" linenoMatch />
+
+</CodeTabs>
+
+Each `MechanismLigament2d` object represents a stage of the mechanism. It has three required parameters, a name, an initial length to draw (relative to the size of the `Mechanism2d` object), and an initial angle to draw the ligament in degrees. Ligament angles are relative to the parent ligament, and follow math notation - the same as [Rotation2d](../../advanced-controls/geometry/pose.mdx#rotation) (counterclockwise-positive). A ligament based on the root with an angle of zero will point right. Two optional parameters let you change the width (also relative to the size of the Mechanism2d object) and the color. Call `append()`/`Append()` on a root node or ligament node to add another node to the figure. In Java, pass a constructed `MechanismLigament2d` object to add it. In C++, pass the construction parameters in order to construct and add a ligament.
+
+<CodeTabs>
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibjExamples/src/main/java/org/wpilib/examples/mechanism2d/Robot.java" lang="java" lines="48-52" linenoMatch />
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibcExamples/src/main/cpp/examples/Mechanism2d/cpp/Robot.cpp" lang="c++" lines="61-67" linenoMatch />
+
+<RemoteCode src="https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/Mechanism2d/robot.py" lang="python" lines="39-46" linenoMatch />
+
+</CodeTabs>
+
+Then, publish the `Mechanism2d` object to NetworkTables:
+
+<CodeTabs>
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibjExamples/src/main/java/org/wpilib/examples/mechanism2d/Robot.java" lang="java" lines="54-55" linenoMatch />
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibcExamples/src/main/cpp/examples/Mechanism2d/cpp/Robot.cpp" lang="c++" lines="35-36" linenoMatch />
+
+<RemoteCode src="https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/Mechanism2d/robot.py" lang="python" lines="48-49" linenoMatch />
+
+</CodeTabs>
+
+To manipulate a ligament angle or length, call `setLength()` or `setAngle()` on the `MechanismLigament2d` object. When manipulating ligament length based off of sensor measurements, make sure to add the minimum length to prevent 0-length (and therefore invisible) ligaments.
+
+<CodeTabs>
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibjExamples/src/main/java/org/wpilib/examples/mechanism2d/Robot.java" lang="java" lines="58-63" linenoMatch />
+
+<RemoteCode src="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibcExamples/src/main/cpp/examples/Mechanism2d/cpp/Robot.cpp" lang="c++" lines="39-43" linenoMatch />
+
+<RemoteCode src="https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/Mechanism2d/robot.py" lang="python" lines="51-56" linenoMatch />
+
+</CodeTabs>
+
+## Viewing the Mechanism2d in Glass
+
+After sending the `Mechanism2d` instance over NetworkTables, the <Gui>Mechanism2d</Gui> widget can be added to Glass by selecting <Gui>NetworkTables</Gui> in the menu bar, choosing the table name that the instance was sent over, and then clicking on the <Gui>Field</Gui> button.
+
+![](./images/select-mechanism2d.png)
+
+Once the widget appears as shown below, you can resize and place it on the Glass workspace as you desire. Right-clicking the top of the widget will allow you to customize the name of the widget. As the wrist potentiometer and elevator encoder changes, the mechanism will update in the widget.
+
+![](./images/mechanism2d-widget.png)
+
+## Viewing the Mechanism2d in AdvantageScope
+
+[AdvantageScope](../advantagescope.mdx) is an alternative option for viewing a `Mechanism2d` object, including data recorded to a log file using [WPILib data logs](../../telemetry/datalog.mdx). Both 2D and 3D visualizations are supported. See the documentation for the [mechanism](https://docs.advantagescope.org/tab-reference/mechanism) and [3D field](https://docs.advantagescope.org/tab-reference/3d-field) tabs for more details.
+
+<Img src="./images/advantagescope-mechanism.png" alt="Screenshot of an AdvantageScope window displaying a robot and mechanism in 3D." height={500} />
+
+## Next Steps
+
+As mentioned above, the Mechanism2d visualization can be combined with [Physics Simulation](../../wpilib-tools/robot-simulation/physics-sim.mdx) to help you program mechanisms before your robot is built. The ArmSimulation ([Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/armsimulation/Robot.java) / [C++](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/ArmSimulation/cpp/Robot.cpp) / [Python](https://github.com/robotpy/examples/blob/2024.0.0b4/ArmSimulation/robot.py)) and ElevatorSimulation ([Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/elevatorsimulation/Robot.java) / [C++](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/ElevatorSimulation/cpp/Robot.cpp) / [Python](https://github.com/robotpy/examples/blob/2024.0.0b4/ElevatorSimulation/robot.py)) examples combine physics simulation and Mechanism2d visualization so that you can practice programming a single jointed arm and elevator without a robot.

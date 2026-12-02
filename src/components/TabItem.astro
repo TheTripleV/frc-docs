@@ -1,0 +1,19 @@
+---
+interface Props {
+  label: string;
+  sync?: string;
+  selected?: boolean;
+}
+const { label, sync, selected } = Astro.props;
+---
+
+<div
+  class="wpilib-tab-panel"
+  role="tabpanel"
+  data-label={label}
+  data-sync={sync}
+  data-selected={selected ? "" : undefined}
+>
+  <p class="wpilib-tab-panel__label">{label}</p>
+  <slot />
+</div>

@@ -1,0 +1,78 @@
+---
+// Tab set (sphinx-design tab-set). Tabs with the same `sync` key in the same
+// `syncGroup` switch together on the whole site and the choice is remembered.
+interface Props {
+  syncGroup?: string;
+}
+const { syncGroup = "tab" } = Astro.props;
+---
+
+<wpilib-tabs class="wpilib-tabs" data-sync-group={syncGroup}>
+  <div class="wpilib-tabs__list" role="tablist"></div>
+  <slot />
+</wpilib-tabs>
+
+<script>
+  const STORE = "wpilib-tabs:";
+  class WpilibTabs extends HTMLElement {
+    panels: HTMLElement[] = [];
+    buttons: HTMLButtonElement[] = [];
+    connectedCallback() {
+      if (this.buttons.length) return;
+      const list = this.querySelector(":scope > .wpilib-tabs__list") as HTMLElement;
+      this.panels = Array.from(this.querySelectorAll(":scope > .wpilib-tab-panel")) as HTMLElement[];
+      const uid = Math.random().toString(36).slice(2, 8);
+      this.panels.forEach((panel, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.role = "tab";
+        b.className = "wpilib-tabs__tab";
+        b.textContent = panel.dataset.label ?? `Tab ${i + 1}`;
+        b.id = `tab-${uid}-${i}`;
+        panel.id = `panel-${uid}-${i}`;
+        panel.setAttribute("aria-labelledby", b.id);
+        b.setAttribute("aria-controls", panel.id);
+        b.addEventListener("click", () => this.select(i, true));
+        b.addEventListener("keydown", (e) => {
+          const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+          if (!d) return;
+          const n = (i + d + this.panels.length) % this.panels.length;
+          this.select(n, true);
+          this.buttons[n].focus();
+        });
+        list.append(b);
+        this.buttons.push(b);
+      });
+      let initial = this.panels.findIndex((p) => p.hasAttribute("data-selected"));
+      try {
+        const stored = localStorage.getItem(STORE + this.dataset.syncGroup);
+        const j = this.panels.findIndex((p) => p.dataset.sync && p.dataset.sync === stored);
+        if (j >= 0) initial = j;
+      } catch {}
+      this.select(Math.max(0, initial), false);
+      this.classList.add("is-enhanced");
+    }
+    select(i: number, user: boolean) {
+      this.panels.forEach((p, j) => (p.hidden = i !== j));
+      this.buttons.forEach((b, j) => {
+        b.setAttribute("aria-selected", String(i === j));
+        b.tabIndex = i === j ? 0 : -1;
+      });
+      const key = this.panels[i]?.dataset.sync;
+      if (!user || !key) return;
+      const group = this.dataset.syncGroup;
+      try {
+        localStorage.setItem(STORE + group, key);
+      } catch {}
+      // keep the clicked tab where it is on screen while other tab sets change height
+      const top = this.getBoundingClientRect().top;
+      document.querySelectorAll<WpilibTabs>(`wpilib-tabs[data-sync-group="${group}"]`).forEach((t) => {
+        if (t === this) return;
+        const j = t.panels.findIndex((p) => p.dataset.sync === key);
+        if (j >= 0) t.select(j, false);
+      });
+      window.scrollBy(0, this.getBoundingClientRect().top - top);
+    }
+  }
+  customElements.define("wpilib-tabs", WpilibTabs);
+</script>

@@ -101,3 +101,13 @@ venv/
 # If by any chance some Inspector temp files or the report passed through
 *.tmp
 report.md
+
+# Astro / Node
+node_modules/
+dist/
+.astro/
+.cache/
+.build/
+_mdx_out/
+dist-*/
+/locale/

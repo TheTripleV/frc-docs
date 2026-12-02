@@ -1,0 +1,19 @@
+---
+title: "OutlineViewer"
+---
+
+![](../../../controls-overviews/images/control-system-software/outline-viewer.png)
+
+OutlineViewer is a utility used to view, modify, and add to the contents of the NetworkTables for debugging purposes. It displays all key value pairs currently in the NetworkTables and can be used to modify the value of existing keys or add new keys to the table. OutlineViewer is included in the Java and C++ language installations.
+
+In Visual Studio Code, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> and type `WPILib` or click the WPILib logo in the top right to launch the WPILib Command Palette. Select <Gui>Start Tool</Gui>, then select <Gui>OutlineViewer</Gui>.
+
+To connect to your robot, open OutlineViewer and select <Gui>options</Gui> then <Gui>settings</Gui> and set the `Team/IP` to be your team number. After you click <Gui>Apply</Gui>, OutlineViewer will connect.  If you have trouble connecting to OutlineViewer please see the [Dashboard Troubleshooting Steps](../../dashboards/troubleshooting-dashboard-connectivity.mdx).
+
+:::note
+You can use `localhost` instead of a team number to point OutlineViewer at a simulated robot, Romi, or XRP.
+:::
+
+![](./images/outlineviewer.png)
+
+To add additional key/value pairs to NetworkTables, right click on a location and choose the corresponding data type.

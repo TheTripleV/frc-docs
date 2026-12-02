@@ -1,0 +1,14 @@
+---
+// Responsive grid of cards (sphinx-design grid). cols: "xs sm md lg", e.g. "1 2 2 3".
+interface Props {
+  cols?: string | number;
+  gutter?: number | string;
+}
+const { cols = "1 2 2 2", gutter = 3 } = Astro.props;
+const [xs, sm = xs, md = sm, lg = md] = String(cols).split(/\s+/);
+const gap = `${Number(String(gutter).split(/\s+/)[0]) * 0.33}rem`;
+---
+
+<div class="wpilib-grid" style={`--cols-xs:${xs};--cols-sm:${sm};--cols-md:${md};--cols-lg:${lg};--gap:${gap}`}>
+  <slot />
+</div>

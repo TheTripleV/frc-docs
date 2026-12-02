@@ -1,0 +1,15 @@
+---
+title: "Pneumatics Control Module"
+---
+
+<Img src="../../controls-overviews/images/control-system-hardware/pneumatics-control-module.png" alt="The Pneumatics Control Module (PCM)" width={400} />
+
+The Pneumatics Control Module ([PCM](term:PCM)) is a [CAN](term:CAN)-based device that provides complete control over the compressor and up to 8 solenoids per module. The PCM is integrated into WPILib through a series of classes that make it simple to use.
+
+The closed loop control of the Compressor and Pressure switch is handled by the `Compressor` class ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.core/org/wpilib/hardware/pneumatic/Compressor.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1_compressor.html), [`Python`](py:class:wpilib.Compressor)), and the Solenoids are handled by the `Solenoid` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.core/org/wpilib/hardware/pneumatic/Solenoid.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1_solenoid.html), [`Python`](py:class:wpilib.Solenoid)) and `DoubleSolenoid` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.core/org/wpilib/hardware/pneumatic/DoubleSolenoid.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1_double_solenoid.html), [`Python`](py:class:wpilib.DoubleSolenoid)) classes.
+
+An additional PCM module can be used where the module's corresponding solenoids are differentiated by the module number in the constructors of the Solenoid and Compressor classes.
+
+For more information on controlling the compressor, see [Operating a Compressor for Pneumatics](../hardware-apis/pneumatics/pressure.mdx).
+
+For more information on controlling solenoids, see [Operating Pneumatic Cylinders](../hardware-apis/pneumatics/solenoids.mdx).
